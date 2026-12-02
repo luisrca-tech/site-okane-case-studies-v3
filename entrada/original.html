@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okane Case Studies</title>
+<style>
+
+@font-face{font-family:"STK Bureau Serif";src:url(assets/e4da2ecd329180e4.woff2) format("woff2");font-weight:300 400;font-display:swap}
+@font-face{font-family:"Stack Sans Headline";src:url(assets/b67788a116d7dcbb.woff2) format("woff2");font-weight:200 700;font-display:swap}
+:root{--sp:80px;
+  --white:#fff;--canvas:#fafafa;--paper:#f7f7f0;--paper-2:#f1f0e8;--ink:#242424;--ink-2:#5a5a5a;--ink-3:#6b6b65;--line:#e6e4dc;--rule:#d9d9d9;--stroke:#ddd;
+  --yellow:#fde277;--gold:#f7c64f;--coral:#f1563c;--blue:#bbd0e4;--teal:#a7c4c2;
+  --serif:"STK Bureau Serif","Stack Sans Headline","Helvetica Neue",Arial,sans-serif;
+  --sans:"Stack Sans Headline","Helvetica Neue",Arial,sans-serif;
+  --g:40px;--r:8px;--hh:74px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{padding-left:var(--g);padding-right:var(--g);max-width:1920px;margin-left:auto;margin-right:auto}
+.lbl{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0}
+.serif-l{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.2;letter-spacing:-.03em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 26px;border-radius:var(--r);border:1px solid transparent;font-size:16px;text-decoration:none;white-space:nowrap;cursor:pointer;background:none}
+.btn-y{background:var(--yellow);color:var(--ink)}
+.btn-y:hover{filter:brightness(.96)}
+.btn-o{background:var(--white);border-color:var(--stroke)}
+.btn-o:hover{border-color:var(--ink)}
+.btn-sm{height:32px;padding:0 12px;border-radius:6px;font-size:13px}
+.push{margin-left:auto}
+.hidden{display:none!important}
+.ph{background-color:var(--paper-2);background-size:cover;background-position:center;border-radius:var(--r);width:100%}
+.ph-empty{display:flex;align-items:center;justify-content:center;border:1px dashed var(--rule);background:var(--paper)}
+.ph-empty span{font-size:13px;color:var(--ink-2)}
+
+/* header */
+.sh{position:sticky;top:0;z-index:50;height:var(--hh);margin-bottom:calc(-1 * var(--hh));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--g);color:var(--white);transition:background-color .35s cubic-bezier(.25,1,.5,1),color .35s cubic-bezier(.25,1,.5,1),box-shadow .35s cubic-bezier(.25,1,.5,1)}
+.sh.solid{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.sh-logo{display:inline-flex;color:inherit}
+.wm{height:24px;width:auto;display:block}
+.sh .wm{width:119px;height:24px}
+.sh-nav{display:flex;gap:0;font-size:14px}
+.sh-nav a{text-decoration:none;display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px;border-radius:8px;transition:background-color .2s}
+.sh.solid .sh-nav a:hover{background:var(--paper-2)}
+.sh-nav a svg{width:16px;height:16px}
+.sh-r{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:inherit}
+.sh-cta{height:42px;padding:0 24px;font-size:14px;margin-left:4px}
+.sh-menu{display:none}
+
+/* hero */
+.hero,.next{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(520px,100svh);overflow:hidden;color:var(--white);text-decoration:none}
+.next{min-height:max(520px,90svh)}
+.hero-bg{position:absolute;inset:0;border-radius:0;height:100%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+.hero-txt{position:relative;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-top:24px;padding-bottom:56px}
+.hero-l{display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:780px}
+.chip-o{display:inline-flex;align-items:center;height:24px;padding:0 9px;border:1px solid rgba(255,255,255,.75);background:rgba(20,20,19,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.chip-sm{letter-spacing:0;text-transform:none;font-size:13px;height:28px;padding:0 12px;border-color:var(--white)}
+.hero h1,.next h2{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.next h2{font-size:72px}
+.hero-cap{max-width:440px;font-size:18px;line-height:1.35;font-weight:300}
+
+/* sections */
+.sec{padding-top:64px;padding-bottom:64px}
+.ov{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:72px;padding-bottom:96px}
+.ov dl{margin:0;display:grid;gap:22px}
+.ov dt{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.ov dd{margin:2px 0 0;font-size:18px;line-height:1.35;font-weight:300}
+.ov details{display:inline}
+.ov summary{display:inline;cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.ov summary::-webkit-details-marker{display:none}
+.ov details ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--ink-2);line-height:1.6}
+.share{margin-top:28px}
+.share-i{display:flex;gap:30px;margin-top:10px}
+.share-i a{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center}
+.ov-r h2{font-size:28px;line-height:1.25;font-weight:400;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+.ov-r p{font-size:18px;line-height:30px;font-weight:300;color:var(--ink-2);margin:0 0 30px;max-width:720px}
+.ov-r p:last-child{margin-bottom:0}
+
+/* interview */
+.iv-s{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:var(--r);background:var(--paper)}
+.av{width:48px;height:48px;border-radius:50%;background:var(--yellow);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex:0 0 auto}
+.iv-s p{font-size:18px;line-height:1.4;font-weight:300;color:var(--ink-2)}
+.iv-s b{font-weight:400;color:var(--ink)}
+.iv-s-m{margin-left:auto;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.chap{margin-top:120px}
+.iv-body>.chap:first-child{margin-top:96px}
+.chap-h{display:flex;align-items:baseline;gap:24px;border-top:1px dashed #c4c4c4;padding-top:20px;margin-bottom:24px}
+.chap-h h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.2;letter-spacing:-.03em;margin:0}
+.chap-h .cnt{margin-left:auto;font-size:13px;color:var(--ink-2)}
+.qn,.spk{display:block;font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.spk{margin-bottom:14px}
+.deck{position:relative;height:330px;perspective:1100px;perspective-origin:50% 50%}
+.deck .rcard{position:absolute;left:0;right:0;top:50%;min-height:136px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px 28px 26px;transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.deck .rcard p{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.18;letter-spacing:-.025em;margin:10px 0 0;text-wrap:balance}
+.deck .s-cur{z-index:3;opacity:1;transform:translateY(-50%);box-shadow:0 1px 2px rgba(36,36,36,.06),0 18px 40px -22px rgba(36,36,36,.28)}
+.deck .s-past{z-index:2;opacity:.38;transform:translateY(calc(-50% - 92px)) rotateX(42deg) scale(.9)}
+.deck .s-next{z-index:1;opacity:.38;transform:translateY(calc(-50% + 92px)) rotateX(-42deg) scale(.9)}
+.deck .s-far{z-index:0;opacity:0;transform:translateY(-50%) rotateX(-70deg) scale(.82)}
+.qa-a{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.qa-a-l{padding-top:max(0px,calc(35vh - 165px));min-width:0}
+.qa-a-stick{position:sticky;top:calc(50vh - 165px)}
+.qa-a-ans{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.qa-a-ans>p{font-size:20px;line-height:1.6;font-weight:300;margin:0 0 18px;max-width:680px}
+.qa-a-ans>p:last-child{margin-bottom:0}
+.qa-a .qa-a-q{display:none}
+.static .qa-a{display:block}
+.static .qa-a-l{display:none}
+.static .qa-a .qa-a-q{display:block;font-family:var(--serif);font-size:28px;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px;max-width:680px}
+.static .qa-a .qa-a-q .qn{font-family:var(--sans);letter-spacing:.12em;margin-bottom:8px}
+.static .qa-a-ans{min-height:0;padding:28px 0 36px}
+.static .hero{min-height:760px}.static .next{min-height:640px}
+.signoff{margin:72px 0 0;padding-top:16px;border-top:1px dashed #c4c4c4;font-size:13px;color:var(--ink-2);padding-right:calc(100% - 640px)}
+
+/* media modules (63 West gallery pattern) */
+.mod{margin-top:120px}
+.mod+.mod{margin-top:96px}
+.mod-h{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px}
+.mod-t{font-size:18px;line-height:30px;font-weight:300;color:var(--ink-2);max-width:680px}
+.mod-t b{font-weight:400;color:var(--ink)}
+.lnk{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+.lnk-b{display:table;margin-top:12px}
+.lnk .out{display:inline-block;vertical-align:-2px;margin-left:3px}
+.g-full,.g-cols,.g-docs,.browser{margin-top:16px}
+.mod-h+*{margin-top:0}
+.g-cols{display:grid;gap:16px;align-items:start}
+.cell{margin:0}
+.cell figcaption{margin-top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.g-docs{display:grid;gap:32px;padding:56px;background:var(--paper);border-radius:var(--r);align-items:start;justify-content:center}
+.g-docs-1{grid-template-columns:minmax(0,420px)}
+.g-docs-2{grid-template-columns:repeat(2,minmax(0,380px))}
+.g-docs-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.doc .im-aera-lb-cover{box-shadow:none;border-radius:0}
+.g-docs-w{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;align-items:center}
+.g-docs-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.doc .ph{border-radius:2px;box-shadow:0 1px 2px rgba(36,36,36,.08),0 24px 40px -24px rgba(36,36,36,.35)}
+.browser{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--white)}
+.bbar{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.bbar span{margin:0 auto;transform:translateX(-24px);font-size:12px;color:var(--ink-2);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:3px 48px}
+.browser .ph{border-radius:0}
+.video{position:relative;cursor:pointer}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:94px;height:94px;border-radius:50%;background:var(--white);color:var(--ink);display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.vlbl{position:absolute;left:20px;bottom:18px;font-size:13px;color:var(--white);background:rgba(0,0,0,.35);padding:4px 10px;border-radius:4px}
+
+/* delivered rail */
+.dl{padding-top:140px}
+.sec-h{display:flex;align-items:flex-end;gap:20px;margin-bottom:32px}
+.sec-h p{font-size:13px;color:var(--ink-2);padding-bottom:8px}
+.rail{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{display:none}
+.rc{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;min-width:260px}
+.rc .ph{aspect-ratio:4/3!important}
+.rc-vid{position:relative}
+.rc-vid .ph{filter:brightness(.82)}
+.rc-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--white);color:var(--ink);display:flex;align-items:center;justify-content:center;padding-left:3px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.rc-play svg{width:22px;height:22px}
+.rc-badge{position:absolute;left:12px;top:12px;height:22px;padding:0 8px;border-radius:4px;background:var(--ink);color:var(--white);font-size:12px;line-height:22px;text-transform:uppercase;letter-spacing:.04em}
+.rc h5{font-size:18px;font-weight:400;letter-spacing:-.01em;margin:16px 0 4px}
+.rc p{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.rail-ft{display:flex;align-items:center;gap:12px;margin-top:32px}
+.prog{flex:1;height:2px;background:var(--line);position:relative}
+.prog-b{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--ink)}
+.arr{width:44px;height:44px;border:1px solid var(--stroke);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--white);cursor:pointer}
+.arr:hover{border-color:var(--ink)}
+
+/* shop band */
+.shop-band{background:var(--paper);margin-top:64px}
+.shop-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sc-img{position:relative}
+.tag{position:absolute;left:12px;top:12px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:22px;text-transform:uppercase;background:var(--paper-2)}
+.tag-renders{background:var(--coral);color:var(--canvas)}
+.tag-homepages{background:var(--teal)}
+.tag-sandbox{background:var(--yellow)}
+.tag-blueprint{background:var(--blue)}
+.sc-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+.sc-row>div{flex:1}
+.sc h5{font-size:18px;font-weight:400;margin:0}
+.price{font-size:13px;color:var(--ink-2)}
+.sq{width:32px;height:32px;border-radius:6px;border:0;background:var(--yellow);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* CTA */
+.cta{display:grid;grid-template-columns:7fr 5fr;border-radius:var(--r);overflow:hidden;background:var(--paper)}
+.cta-l{padding:64px}
+.cta-l .serif-l{margin:14px 0 14px;font-size:48px;line-height:1.1}
+.cta-sub{font-size:18px;line-height:1.6;font-weight:300;color:var(--ink-2);margin-bottom:32px;max-width:480px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px dashed #c4c4c4}
+.rows li{border-bottom:1px dashed #c4c4c4}
+.rows a{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--r);text-decoration:none;transition:background-color .2s}
+.rows a:hover{background:var(--white)}
+.rows a:hover .ri{background:var(--ink);color:var(--white)}
+.rows a:hover .ra{background:var(--yellow);color:var(--ink)}
+.ri{width:48px;height:48px;border-radius:var(--r);background:var(--white);transition:background-color .2s,color .2s;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.rb{flex:1;display:grid;gap:2px}
+.rb b{font-weight:400;font-size:16px}
+.rb span{font-size:13px;color:var(--ink-2)}
+.ra{width:32px;height:32px;border-radius:6px;background:var(--paper-2);color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .2s,color .2s}
+.ra svg{width:20px;height:20px}
+.cta-img{border-radius:0;height:100%;min-height:360px}
+
+/* footer */
+
+/* ---------- tablet and mobile ---------- */
+@media(max-width:1040px){
+  :root{--g:24px;--hh:64px}
+  .sh{grid-template-columns:1fr auto}
+  .sh-nav,.sh-r .ic:not(.sh-menu){display:none}
+  .sh-menu{display:inline-flex}
+  .sh-cta{height:40px;padding:0 16px;font-size:14px}
+  .wm{height:22px}
+  .hero-txt{flex-direction:column;align-items:flex-start;gap:16px;padding-bottom:36px}
+  .hero h1{font-size:48px}.next h2{font-size:48px}
+  .ov,.mod-h,.qa-a,.cta{grid-template-columns:1fr}
+  .ov{gap:48px;padding-top:56px;padding-bottom:64px}
+  .mod-h{gap:10px}
+  .iv-s{flex-wrap:wrap}.iv-s-m{margin-left:0}
+  .chap-h h3{font-size:32px}
+  .g-cols{grid-template-columns:1fr!important}
+  .g-docs{padding:28px;gap:20px}
+  .g-docs-3,.g-docs-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rc{flex-basis:calc((100% - 16px)/2)}
+  .shop-g{grid-template-columns:1fr 1fr}
+  .cta-l{padding:36px 28px}.cta-l .serif-l{font-size:36px}
+  .dl{padding-top:96px}
+  /* pinned rolodex */
+  .qa-a{display:block}
+  .qa-a-l{padding-top:0;position:sticky;top:var(--hh);z-index:5}
+  .qa-a-stick{position:relative;top:auto;background:var(--white);padding:10px 0 14px;perspective:700px}
+  .qa-a-stick:after{content:"";position:absolute;left:0;right:0;bottom:-24px;height:24px;background:linear-gradient(#fff,rgba(255,255,255,0));pointer-events:none}
+  .qa-a .deck{height:150px}
+  .qa-a .deck .rcard{top:0;min-height:118px;padding:14px 18px 16px;transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .4s}
+  .qa-a .deck .rcard p{font-size:22px;line-height:1.2;margin-top:6px}
+  .qa-a .deck .s-cur{transform:none;opacity:1;z-index:3}
+  .qa-a .deck .s-next{transform:translateY(24px) scale(.94);opacity:.7;z-index:2}
+  .qa-a .deck .s-past{transform:translateY(-10px) rotateX(85deg);opacity:0;z-index:4}
+  .qa-a .deck .s-far{transform:translateY(22px) scale(.88);opacity:0;z-index:1}
+  .qa-a-ans{min-height:0;padding:24px 0 44px}
+  .qa-a-ans>p{font-size:18px}
+}
+@media(max-width:640px){
+  :root{--g:16px}
+  .serif-l{font-size:32px}
+  .hero h1{font-size:40px}.next h2{font-size:40px}
+  .hero-cap{font-size:16px}
+  .sh-cta{display:none}
+  .chap-h{flex-wrap:wrap;gap:4px 16px}.chap-h h3{order:3;flex:1 0 100%}
+  .chap{margin-top:88px}.mod{margin-top:88px}.mod+.mod{margin-top:72px}
+  .g-docs{padding:20px;gap:14px}
+  .g-docs-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-docs-w{grid-template-columns:1fr}
+  .rc{flex-basis:82%}
+  .shop-g{grid-template-columns:1fr}
+  .sec-h{flex-wrap:wrap}.sec-h p{padding-bottom:0}
+  .play{width:64px;height:64px}
+  .bbar span{padding:3px 16px}
+}
+
+/* grid overlay (review only) — specs do Figma: 1920+ = 12 col / conteúdo máx. 1728 (margem 96 em 1920, cresce acima) / gutter 32 · 1440 = 12 / 40 / 32 · 768 = 4 / 24 / 16 · 375 = 4 / 16 / 16 */
+.gridov{position:fixed;inset:0;z-index:9999;pointer-events:none;display:none;--gm:40px;--gg:32px;--gc:12}
+html.show-grid .gridov{display:block}
+html.show-grid.grid-off-parent .gridov{display:none}
+.gridov-in{height:100%;max-width:calc(1728px + 2 * var(--gm));margin:0 auto;padding:0 var(--gm);display:grid;grid-template-columns:repeat(var(--gc),minmax(0,1fr));column-gap:var(--gg)}
+.gridov-in i{display:block;background:rgba(255,0,0,.05);box-shadow:inset 1px 0 0 rgba(255,0,0,.22),inset -1px 0 0 rgba(255,0,0,.22)}
+.gridov-tag{position:absolute;right:12px;bottom:12px;background:#ff0000;color:#fff;font:500 11px/1 var(--sans);letter-spacing:.04em;padding:6px 8px;border-radius:4px}
+.gridov-tag:after{content:"12 col · margem 40 · gutter 32 (1440)"}
+@media(min-width:1808px){.gridov-tag:after{content:"12 col · conteúdo máx. 1728 · margem 96 em 1920, cresce acima · gutter 32"}}
+@media(max-width:1040px){.gridov{--gm:24px;--gg:16px;--gc:4}.gridov-in i:nth-child(n+5){display:none}.gridov-tag:after{content:"4 col · margem 24 · gutter 16 (768)"}}
+@media(max-width:640px){.gridov{--gm:16px}.gridov-tag:after{content:"4 col · margem 16 · gutter 16 (375)"}}
+.rev .sw button#gd.on{background:#ff3b30;border-color:#ff3b30;color:#fff}
+
+/* next-project runway: last section of each page; scrolling through it opens the next case (loops 4 -> 1) */
+.next-wrap{position:relative;height:calc(100svh + 60svh)}
+.next-wrap .next{position:sticky;top:0;height:100svh;min-height:0}
+.next-wrap .next .hero-bg{transform:scale(calc(1 + var(--np,0) * .06));transform-origin:50% 50%;will-change:transform}
+.next-wrap .next .hero-shade{background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+.next-wrap .next h2{font-size:64px}
+.next-hint{position:absolute;left:0;right:0;bottom:0;padding-bottom:22px;display:flex;align-items:center;gap:20px;font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.next-hint b{font-weight:400;color:#fff}
+.next-bar{flex:1;height:2px;background:rgba(255,255,255,.3);position:relative;display:block}
+.next-bar b{position:absolute;left:0;top:0;bottom:0;width:calc(var(--np,0) * 100%);background:#fff}
+@media(max-width:1040px){.next-wrap .next h2{font-size:48px}}
+@media(max-width:640px){.next-wrap .next h2{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.next-wrap .next .hero-bg{transform:none}}
+.static .next-wrap{height:auto}.static .next-wrap .next{position:relative;height:640px}.static .next-hint{display:none}
+
+/* ===== v4: grid-tied layout (12 col desktop / 4 col tablet+mobile), gutter var, content max 1728 ===== */
+:root{--gut:32px}
+@media(max-width:1040px){:root{--gut:16px}}
+.wrap{max-width:calc(1728px + 2 * var(--g))}
+.sh{padding-left:max(var(--g),calc((100% - 1728px) / 2));padding-right:max(var(--g),calc((100% - 1728px) / 2))}
+.ov{column-gap:var(--gut)}
+.mod-h{column-gap:var(--gut)}
+.qa-a{column-gap:var(--gut)}
+.g-full,.g-cols,.g-docs,.browser{margin-top:var(--gut)}
+.mod-h+*{margin-top:0}
+.g-cols{gap:var(--gut)}
+.shop-g{gap:var(--gut)}
+.rail{gap:var(--gut)}
+.rc{flex:0 0 calc((100% - 3 * var(--gut)) / 4)}
+@media(max-width:1040px){.rc{flex-basis:calc((100% - var(--gut)) / 2)}.shop-g{grid-template-columns:1fr 1fr}.g-cols>*{grid-column:auto!important}}
+@media(max-width:640px){.rc{flex-basis:calc((100% - 3 * var(--gut)) * 3 / 4 + 2 * var(--gut))}}
+
+/* chapter header: PART 0X + counter on one line, 8px below the title; 80px to the Q&A block */
+.chap-h{display:grid;grid-template-columns:1fr auto;column-gap:var(--gut);row-gap:8px;align-items:baseline;margin-bottom:80px}
+.chap-h .lbl{grid-row:1;grid-column:1}
+.chap-h .cnt{grid-row:1;grid-column:2;margin-left:0;font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.chap-h h3{grid-row:2;grid-column:1/-1;order:0;flex:none}
+
+/* Q&A: question card and answer share the same top line */
+.qa-a-ans+.qa-a-ans{margin-top:80px}
+@media(min-width:1041px){
+  .qa-a{align-items:stretch}
+  .qa-a-l{padding-top:0}
+  .qa-a-stick{top:calc(var(--hh) + 120px)}
+  .qa-a-ans{min-height:0;display:block}
+  .deck .rcard{top:0}
+  .deck .s-cur{transform:translateY(0)}
+  .deck .s-past{transform:translateY(-92px) rotateX(42deg) scale(.9)}
+  .deck .s-next{transform:translateY(92px) rotateX(-42deg) scale(.9)}
+  .deck .s-far{transform:translateY(0) rotateX(-70deg) scale(.82)}
+  .deck{height:300px}
+}
+@media(max-width:1040px){.qa-a-ans+.qa-a-ans{margin-top:0}}
+
+/* equal image heights inside a row: the first image sets the height, the others fill it */
+@media(min-width:1041px){
+  .g-cols{align-items:stretch}
+  .g-cols>.ph:not(:first-child){aspect-ratio:auto!important;height:100%}
+  .g-cols>.cell,.g-cols>.browser{display:flex;flex-direction:column}
+  .g-cols>.cell:not(:first-child) .ph,.g-cols>.browser:not(:first-child) .ph{aspect-ratio:auto!important;flex:1;height:auto;min-height:0}
+}
+@media(max-width:1040px){
+  .g-cols.g2{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
+  .g-cols.g2>.ph:not(:first-child){aspect-ratio:auto!important;height:100%}
+  .g-cols.g2>.browser{display:flex;flex-direction:column}
+  .g-cols.g2>.browser:not(:first-child) .ph{aspect-ratio:auto!important;flex:1;height:auto;min-height:0}
+}
+
+/* two documents side by side share one height (the first sets it) */
+.g-docs-2{align-items:stretch!important}
+.g-docs-2 .doc{display:flex;flex-direction:column}
+.g-docs-2 .doc:nth-child(2) .ph{aspect-ratio:auto!important;flex:1;height:auto;min-height:0}
+/* documents box: sits on the 12 columns, docs placed on column spans */
+@media(min-width:1041px){
+  .g-docs{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--gut);padding:56px 0;justify-content:stretch;align-items:start}
+  .g-docs.g-docs-1,.g-docs.g-docs-2,.g-docs.g-docs-3,.g-docs.g-docs-4,.g-docs.g-docs-w{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .g-docs-1 .doc{grid-column:5/9}
+  .g-docs-2 .doc:nth-child(1){grid-column:3/7}.g-docs-2 .doc:nth-child(2){grid-column:7/11}
+  .g-docs-3 .doc{grid-column:span 4}.g-docs-4 .doc{grid-column:span 3}
+  .g-docs-w .doc:nth-child(odd){grid-column:2/7}.g-docs-w .doc:nth-child(even){grid-column:7/12}
+}
+@media(max-width:1040px){
+  .g-docs{padding:28px var(--gut);gap:var(--gut)}
+  .g-docs.g-docs-1,.g-docs.g-docs-2,.g-docs.g-docs-3,.g-docs.g-docs-4,.g-docs.g-docs-w{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g-docs-1 .doc{grid-column:1/-1}.g-docs-2 .doc,.g-docs-3 .doc,.g-docs-4 .doc,.g-docs-w .doc{grid-column:span 2}
+}
+@media(max-width:640px){.g-docs-w .doc{grid-column:1/-1}}
+
+/* CTA card: image on columns 8-12, text on columns 2-7 (subgrid) */
+@media(min-width:1041px){
+  .cta{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+  .cta-l{grid-column:1/8;display:grid;grid-template-columns:subgrid;padding:64px 0;align-content:center}
+  .cta-l>*{grid-column:2/-1}
+  .cta-img{grid-column:8/-1}
+}
+@media(max-width:1040px){.cta-l,.cta-img{grid-column:1/-1}}
+
+/* page transition between cases (View Transitions API) */
+::view-transition-group(root){animation-duration:.6s}
+::view-transition-old(root){animation:vt-out .6s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@keyframes vt-out{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root){animation-duration:.01s}}
+
+/* ===== v6: hero = screen height; section 2 = screen height with 3 blocks; sections 80px top/bottom ===== */
+.hero{height:100vh;height:100svh;min-height:0}
+.static .hero{height:760px}
+.s2{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;gap:var(--sp);padding-top:var(--sp);padding-bottom:var(--sp);margin-top:0;margin-bottom:0}
+.s2 .ov{padding:0;width:100%}
+.s2 .iv-s{margin-top:auto;width:100%}
+.crumbs2{display:flex;gap:12px;font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.crumbs2 a{text-decoration:none}
+.crumbs2 a:last-child{color:var(--ink)}
+.sec{padding-top:0;padding-bottom:0;margin-top:var(--sp);margin-bottom:var(--sp)}
+.s2.sec{padding-top:var(--sp);padding-bottom:var(--sp);margin-top:0;margin-bottom:0}
+.sec.dl{padding-top:0}
+.sec.shop-band{padding-top:var(--sp);padding-bottom:var(--sp);margin-top:0;margin-bottom:0}
+.chap,.mod,.mod+.mod{margin-top:var(--sp);margin-bottom:var(--sp)}
+.iv-body>.chap:first-child,.iv-body>:first-child{margin-top:0}
+@media(max-width:1040px){.sec.dl{padding-top:0}.s2{gap:var(--sp)}.s2 .ov{padding:0}}
+@media(max-width:640px){.chap,.mod,.mod+.mod{margin-top:var(--sp)}}
+
+/* review scaffolding (not part of the design) */
+.rev{background:#141413;color:#fff;padding:9px 24px;font:12px/1.4 var(--sans);display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:relative;z-index:80}
+.rev b{font-weight:500;letter-spacing:.06em}
+.rev .sw{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.rev .sw button{background:transparent;border:1px solid #3a3a37;color:#c9c9c4;border-radius:6px;padding:5px 12px;font:inherit;font-size:11.5px;cursor:pointer}
+.rev .sw button.on{background:#fff;color:#111;border-color:#fff}
+.rev .sw-sep{width:1px;background:#3a3a37;margin:0 6px}
+html[data-embed] .rev{display:none}
+.dev-page{background:#ecebe6;min-height:100vh}
+.dev-wrap{display:flex;flex-direction:column;align-items:center;padding:40px 16px 60px}
+.dev{border:12px solid #141413;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.15)}
+.dev iframe{display:block;border:0;background:#fff}
+.dev-tab iframe{width:768px;height:1024px}
+.dev-x{border-width:0;border-radius:8px;overflow:hidden;position:relative}
+.dev-x iframe{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
+.dev-mob{border-radius:48px}.dev-mob iframe{width:390px;height:844px}
+.dev-cap{font-size:13px;color:#5a5a5a;margin:16px 0 0}
+@media(max-width:820px){.dev-tab iframe{width:calc(100vw - 56px)}}
+
+@media(max-width:1040px){:root{--sp:56px}}
+@media(min-width:1041px){
+.qa-a{--qh:300px}
+.qa-a-ans{min-height:clamp(220px,30svh,360px)}
+.qa-a-ans:last-child{min-height:calc(var(--qh) + 24px + 160px)}
+}
+.rcard.s-past,.rcard.s-next,.rcard.s-far{opacity:0!important;pointer-events:none}
+.rev{position:fixed;left:50%;bottom:16px;top:auto;transform:translateX(-50%);max-width:calc(100vw - 24px);padding:6px;border-radius:999px;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;z-index:10000;box-shadow:0 12px 36px rgba(0,0,0,.35);transition:border-radius .25s}
+.rev .rev-t{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:#2a2a28;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.rev .rev-t:hover{background:#3a3a37}
+.rev .i-close{display:none}
+.rev.open .i-open{display:none}.rev.open .i-close{display:inline}
+.rev .rev-c{display:none}
+.rev.open{border-radius:18px;padding:6px 8px 6px 6px;max-height:calc(100vh - 32px);overflow:auto}
+.rev.open .rev-c{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:0 4px}
+.rev .rev-c .sw{margin-left:0}
+@media(max-width:700px){.rev{bottom:10px}.rev.open{border-radius:16px}.rev .rev-c>span{display:none}}
+.rev.open{width:min(1040px,calc(100vw - 24px))}
+.rev.open .rev-c{flex:1;min-width:0}
+.rev .rev-c .sw-sep{display:none}
+.rev .rev-c .sw{gap:6px}
+@media(min-width:1100px){.rev .rev-c .sw-sep{display:block;align-self:stretch}}
+@media(max-width:700px){.rev.open{align-items:flex-start}.rev.open .rev-t{margin-top:0}}
+.g-cols{gap:16px!important}
+.g-docs,.g-docs-w{column-gap:16px!important;row-gap:16px!important}
+@media(min-width:1041px){
+.ov{grid-template-columns:repeat(12,minmax(0,1fr))}
+.ov>.ov-l{grid-column:1/7}
+.ov>.ov-r{grid-column:7/12}
+.mod-h{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:8px;align-items:start}
+.mod-h>.lbl,.mod-h>.mod-t{grid-column:7/-1}
+}
+@media(max-width:1040px){.mod-h{gap:8px}}
+/* v2 · hero parallax: o hero sobe a ~30% da velocidade do scroll enquanto a segunda seção entra por cima (ref. Moving Brands) */
+.hero{overflow:hidden}
+.hero .hero-bg,.hero .hero-shade,.hero .hero-txt{transform:translate3d(0,var(--hy,0px),0);will-change:transform}
+html.static .hero .hero-bg,html.static .hero .hero-shade,html.static .hero .hero-txt{transform:none}
+@media(prefers-reduced-motion:reduce){.hero .hero-bg,.hero .hero-shade,.hero .hero-txt{transform:none}}
+.s2{position:relative;z-index:2}
+/* v2 · barra de contexto */
+.ctx{position:sticky;top:var(--hh);z-index:49;height:44px;margin-bottom:-44px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line,#e4e3dc);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility .3s}
+.ctx.on{opacity:1;visibility:visible;transform:none}
+.ctx-in{height:100%;display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.ctx-case{color:var(--ink);font-weight:500}
+.ctx-part{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx-next{color:var(--ink);text-decoration:none;white-space:nowrap}
+.ctx-next span{color:var(--ink-2)} .ctx-next i{font-style:normal;display:inline-block;transition:transform .2s} .ctx-next:hover i{transform:translateX(3px)}
+.ctx-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;display:block}
+.ctx-bar b{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--cp,0))}
+@media(max-width:640px){.ctx{height:40px;margin-bottom:-40px}.ctx-in{gap:12px;font-size:11px}.ctx-next span{display:none}}
+/* v2 · citação em destaque */
+.pq-sec{margin-top:var(--sp);margin-bottom:var(--sp)}
+.pq{margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:24px}
+.pq blockquote{grid-column:2/12;margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,60px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance;color:var(--ink)}
+.pq figcaption{grid-column:2/12;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.pq figcaption b{color:var(--ink);font-weight:500}
+@media(max-width:1040px){.pq{grid-template-columns:1fr}.pq blockquote,.pq figcaption{grid-column:1}.pq blockquote{font-size:clamp(28px,6vw,40px)}}
+/* v2 · bloco de números */
+.stats-sec .chap-h{margin-bottom:56px}
+.stats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));column-gap:var(--gut);row-gap:var(--gut)}
+.stats[data-n="3"]{--n:3}
+.stat{border-top:1px dashed #c4c4c4;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.stat b{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,80px);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.stat span{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+@media(max-width:1040px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats[data-n="3"] .stat:last-child{grid-column:1/-1}}
+
+/* v3 · shop com carrossel (setas do Figma 207:191) */
+.shop-band{background:var(--paper);padding:var(--sp) 0;margin-top:var(--sp)}
+.shop-band .sec-h{margin-bottom:40px}
+.shop-rail{display:flex;gap:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;outline:none;overscroll-behavior-x:contain}
+.shop-rail::-webkit-scrollbar{display:none}
+.shop-rail .sc{flex:0 0 calc((100% - 2 * var(--gut)) / 3);min-width:0;scroll-snap-align:start}
+.shop-rail .sc-img .ph{aspect-ratio:554/560!important}
+.shop-rail .sc-row{align-items:flex-start;margin-top:24px}
+.shop-rail .sc h5{line-height:1.2}
+.shop-rail .price{display:block;margin-top:12px;line-height:1}
+.shop-rail .sq{width:40px;height:40px;border-radius:8px;flex:none}
+.shop-ft{display:flex;align-items:center;gap:40px;margin-top:40px}
+.shop-prog{position:relative;flex:1;height:2px;background:#c4c4c4}
+.shop-prog i{position:absolute;left:0;top:0;height:100%;width:12%;background:var(--ink);transition:left .15s linear}
+.shop-arr{display:flex;gap:8px;flex:none}
+.sa{width:32px;height:32px;padding:0;border:0;border-radius:8px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.sa:hover:not(:disabled){background:var(--ink);color:#fff}
+.sa:disabled{opacity:.35;cursor:default}
+@media(max-width:1040px){.shop-rail .sc{flex-basis:calc((100% - var(--gut)) / 2)}.shop-ft{gap:24px}}
+@media(max-width:640px){.shop-rail .sc{flex-basis:82%}}
+/* v3 · credit line colada ao último conjunto (24px) */
+section:has(+ .signoff){margin-bottom:0!important}
+.signoff{margin:24px 0 0!important;padding-top:0!important;border-top:0!important}
+/* v3 · números em cards */
+.stat{background:#F7F7F0;border:0;border-radius:8px;padding:24px;gap:40px;justify-content:space-between}
+.stat b{overflow-wrap:anywhere}
+@media(max-width:640px){.stats,.stats[data-n="3"]{grid-template-columns:1fr}.stats[data-n="3"] .stat:last-child{grid-column:auto}}
+/* v3 · navegação por capítulos na barra de contexto */
+.ctx-in{gap:0}
+.ctx-nav{display:flex;align-items:center;flex:1;min-width:0;height:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.ctx-nav::-webkit-scrollbar{display:none}
+.ctx-nav a{display:inline-flex;align-items:center;height:100%;flex:none;color:var(--ink-2);text-decoration:none;transition:color .2s}
+.ctx-nav a+a::before{content:"";flex:none;width:5px;height:5px;border-top:1.2px solid #9a9a9a;border-right:1.2px solid #9a9a9a;transform:rotate(45deg);margin:0 16px 0 10px}
+.ctx-nav a:hover{color:var(--ink)}
+.ctx-nav a.on{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media(max-width:1040px){.ctx-nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
+
+/* v4 · Lenis + barra de rolagem sutil + botão do shop + distância da barra de capítulos */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+:root{--ctxh:44px}
+@media(max-width:640px){:root{--ctxh:40px}}
+html{scrollbar-width:thin;scrollbar-color:rgba(36,36,36,.22) transparent}
+@supports not (scrollbar-width:thin){html::-webkit-scrollbar{width:6px;height:6px}html::-webkit-scrollbar-track{background:transparent}html::-webkit-scrollbar-thumb{background:rgba(36,36,36,.22);border-radius:6px}}
+.shop-band .sec-h .btn{height:42px;padding:0 24px;font-size:14px;border-radius:8px;background:var(--yellow);color:var(--ink);border-color:transparent}
+.shop-band .sec-h .btn:hover{filter:brightness(.96);border-color:transparent}
+@media(max-width:1040px){.shop-band .sec-h .btn{height:40px;padding:0 16px}}
+@media(min-width:1041px){.qa-a-stick{top:max(calc(var(--hh) + 24px),calc(50svh - var(--qh,300px) / 2))}}
+
+
+/* v5 · hero: nome e descrição sobem em velocidade própria e só ficam totalmente cobertos ao chegar a 75% da altura da página */
+.hero .hero-txt{transform:translate3d(0,var(--ty,0px),0);will-change:transform}
+html.static .hero .hero-txt{transform:none}
+@media(prefers-reduced-motion:reduce){.hero .hero-txt{transform:none}}
+
+/* v6 · navegação de capítulos: sem underline, fade suave entre estados */
+.ctx-nav a{opacity:.5;color:var(--ink);transition:opacity .5s cubic-bezier(.4,0,.2,1)}
+.ctx-nav a:hover{opacity:.85}
+.ctx-nav a.on{opacity:1;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.ctx-nav a{transition:none}}
+
+html{scrollbar-gutter:stable}
+
+/* v7 · navegação de capítulos na base */
+.ctx{position:fixed;left:0;right:0;top:auto;bottom:0;margin:0;height:calc(var(--ctxh) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-bottom:0;border-top:1px solid var(--line,#e4e3dc);transform:translateY(8px)}
+.ctx.on{transform:none}
+.ctx-in{height:var(--ctxh)}
+.ctx-bar{top:-1px;bottom:auto}
+.rev{bottom:calc(var(--ctxh) + 12px)!important}
+/* v7 · respostas: a ativa fica em destaque, as outras recuam (a troca acontece no meio da tela) */
+html:not(.static) .qa-a-ans{transition:opacity .45s cubic-bezier(.4,0,.2,1)}
+html:not(.static) .qa-a-ans:not(.is-on){opacity:.28}
+@media(prefers-reduced-motion:reduce){html .qa-a-ans:not(.is-on){opacity:1}}
+/* v7 · citação em destaque: faixa full-bleed #F7F7F0, 320px acima e abaixo, serif maior, aspas em coral */
+.pq-sec{margin-top:var(--sp);margin-bottom:var(--sp);padding:320px 0;background:#F7F7F0;box-shadow:0 0 0 100vmax #F7F7F0;clip-path:inset(0 -100vmax)}
+.pq blockquote{font-size:clamp(38px,5.2vw,88px);line-height:1.05;letter-spacing:-.03em;font-weight:300}
+.pq .qm{color:var(--coral,#f1563c)}
+.pq figcaption{margin-top:16px;padding-top:24px;position:relative}
+.pq figcaption::before{content:"";position:absolute;left:0;top:0;width:48px;height:2px;background:var(--ink)}
+@media(max-width:1040px){.pq-sec{padding:160px 0}.pq blockquote{font-size:clamp(30px,6.4vw,52px)}}
+@media(max-width:640px){.pq-sec{padding:112px 0}}
+/* v7 · anúncio do próximo case */
+.nx-eb{margin:0 0 20px;font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.nx-eb::before{content:"";display:inline-block;width:32px;height:1px;background:#fff;vertical-align:middle;margin-right:14px}
+.next-hint .nx-k{white-space:nowrap}
+.next-hint .nx-go{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 16px;border:1px solid rgba(255,255,255,.7);border-radius:8px;color:#fff;transition:background .25s,color .25s}
+.next-hint .nx-go em{font-style:normal;display:inline-block;transition:transform .25s}
+.next:hover .nx-go{background:#fff;color:var(--ink)}
+.next:hover .nx-go em{transform:translateX(4px)}
+.next-hint{padding-bottom:28px}
+
+.next-wrap .next .hero-txt{padding-bottom:112px}
+@media(max-width:1040px){.next-wrap .next .hero-txt{padding-bottom:104px}}
+
+/* v8 · transição entre cases mais suave: o case antigo some devagar enquanto o novo entra com leve zoom-out */
+::view-transition-group(root){animation-duration:1.2s}
+::view-transition-old(root){animation:vt-out 1.2s cubic-bezier(.45,0,.2,1) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt-in 1.2s cubic-bezier(.2,.6,.2,1) both;mix-blend-mode:normal}
+@keyframes vt-in{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* v9 · citação: fundo branco, alinhada à 1ª coluna, 160px acima e abaixo */
+.pq-sec,.pq-sec[class]{background:#fff;box-shadow:none;clip-path:none;margin-top:0;margin-bottom:0;padding:160px 0}
+.pq blockquote,.pq figcaption{grid-column:1/11}
+@media(max-width:1040px){.pq-sec{padding:160px 0}.pq blockquote,.pq figcaption{grid-column:1}}
+@media(max-width:640px){.pq-sec{padding:160px 0}}
+
+.im-aera-a1{background-image:url(assets/d027fa4f6138d82f.jpg)}
+.im-aera-a2{background-image:url(assets/3b3bef49912b7da4.jpg)}
+.im-aera-a3{background-image:url(assets/ccf59d1c70d5a661.jpg)}
+.im-aera-a4{background-image:url(assets/e824a01eec3c5b1e.jpg)}
+.im-aera-a5{background-image:url(assets/54ee6d100e4c1622.jpg)}
+.im-aera-a6{background-image:url(assets/fb675e1c419e83d7.jpg)}
+.im-aera-a7{background-image:url(assets/239f8f592b47e4cc.jpg)}
+.im-aera-a8{background-image:url(assets/8234c29e88f8e0f7.jpg)}
+.im-aera-a9{background-image:url(assets/c6baadaf60162a69.jpg)}
+.g-cols .im-aera-a1,.g-cols .im-aera-a2,.g-cols .im-aera-a3,.g-cols .im-aera-a4,.g-cols .im-aera-a5,.g-cols .im-aera-a6,.g-cols .im-aera-a7,.g-cols .im-aera-a8,.g-cols .im-aera-a9{background-color:#000}
+
+/* v10 · Add all to cart: só stroke, sem fill */
+.shop-band .sec-h .btn,.shop-band .sec-h .btn.btn-y{background:transparent;color:var(--ink);border:1px solid var(--ink);box-shadow:none}
+.shop-band .sec-h .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink);filter:none}
+
+/* v11 · depoimento: layout Figma 223:235 (rótulo no topo, citação na 1ª coluna, atribuição, setas) */
+.pq-sec,.pq-sec[class]{display:flex;box-sizing:border-box;min-height:min(100svh,1080px);padding:160px 0}
+.pq-sec .pq{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:64px;width:100%;margin:0}
+.pq-sec .pq-top{display:flex;justify-content:flex-start;width:100%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#5a5a5a)}
+.pq-sec .pq-body{display:flex;flex-direction:column;gap:56px;max-width:min(100%,1500px);transition:opacity .35s ease}
+.pq-sec .pq-body.out{opacity:0}
+.pq-sec .pq blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.4vw,104px);line-height:1;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.pq-sec .pq figcaption{margin:0;padding:0;display:flex;align-items:center;gap:16px}
+.pq-sec .pq figcaption::before{display:none}
+.pq-av{flex:none;width:48px;height:48px;border-radius:50%;background:#F7F7F0;display:grid;place-items:center;font-size:12px;letter-spacing:.08em;color:var(--ink-2,#5a5a5a)}
+.pq-who{display:flex;flex-direction:column;gap:4px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.pq-who b{font-weight:500;color:var(--ink)} .pq-who em{font-style:normal;color:var(--ink-2,#5a5a5a)}
+.pq-nav{display:flex;gap:8px;align-self:flex-end}
+.pq-arr{width:44px;height:44px;border:0;border-radius:8px;background:#F7F7F0;color:var(--ink);font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:background .2s ease}
+.pq-arr:hover{background:var(--ink);color:#fff}
+@media (max-width:1040px){.pq-sec .pq blockquote{font-size:clamp(30px,6.4vw,52px);line-height:1.05}.pq-sec .pq-body{gap:40px}.pq-sec,.pq-sec[class]{min-height:0}}
+</style>
+<style>
+.im-aera-ad{background-image:url(assets/afa4491158ba7349.jpg)}
+.im-aera-bath{background-image:url(assets/874dc872104a91eb.jpg)}
+.im-aera-bedroom{background-image:url(assets/98ffeb9823c37af1.jpg)}
+.im-aera-booklet{background-image:url(assets/075c7f281a615375.jpg)}
+.im-aera-booklet-sq{background-image:url(assets/b3f3963587121abd.jpg)}
+.im-aera-ext{background-image:url(assets/bb2a78e903c36b66.jpg)}
+.im-aera-fp102{background-image:url(assets/aac7ec5f5f33c5b1.jpg)}
+.im-aera-fp204{background-image:url(assets/99282a513ef7b70f.jpg)}
+.im-aera-gym{background-image:url(assets/ba633d8dd17e6710.jpg)}
+.im-aera-kitchen{background-image:url(assets/141e5568b17cb1a4.jpg)}
+.im-aera-lb-2{background-image:url(assets/839602e671721b35.jpg)}
+.im-aera-lb-cover{background-image:url(assets/8e1f0578c291005f.jpg)}
+.im-aera-living{background-image:url(assets/48b393bd7e3daf05.jpg)}
+.im-aera-ohb-a{background-image:url(assets/da1dc352b2d2763c.jpg)}
+.im-aera-ohb-b{background-image:url(assets/f7878857141b2399.jpg)}
+.im-aera-ohb-back{background-image:url(assets/c0fec43c535b55e3.jpg)}
+.im-aera-ohb-cover{background-image:url(assets/954c7e39443ea05d.jpg)}
+.im-aera-web{background-image:url(assets/d25f39cd624b5420.jpg)}
+.im-block-brochure{background-image:url(assets/7a7ee84ef31abffa.jpg)}
+.im-block-identity{background-image:url(assets/e8aa3fb1d8769c37.jpg)}
+.im-block-res-13{background-image:url(assets/0b58f0cd8b94aebc.jpg)}
+.im-block-res-2{background-image:url(assets/4c353470007c2692.jpg)}
+.im-block-res-7{background-image:url(assets/d620fccaceb9f329.jpg)}
+.im-block-res-cover{background-image:url(assets/1a28e63a440fd6de.jpg)}
+.im-block-sales-10{background-image:url(assets/93b97946ce457240.jpg)}
+.im-block-sales-13{background-image:url(assets/6fbdaf21309c298a.jpg)}
+.im-block-sales-3{background-image:url(assets/e95f5b9d06608b16.jpg)}
+.im-block-sales-6{background-image:url(assets/55fce079f641396d.jpg)}
+.im-block-sales-8{background-image:url(assets/a1bac99609c1fd89.jpg)}
+.im-block-sales-cover{background-image:url(assets/c079da244544f7e7.jpg)}
+.im-block-strategy{background-image:url(assets/84ae9b4191dbd9a1.jpg)}
+.im-mq-detail{background-image:url(assets/7e349bd62344850c.jpg)}
+.im-mq-dining{background-image:url(assets/458270fe30a822de.jpg)}
+.im-mq-entry{background-image:url(assets/7bd705b026c65e98.jpg)}
+.im-mq-ext{background-image:url(assets/c296082041b92daf.jpg)}
+.im-mq-fp{background-image:url(assets/cf40a9a648dc8e83.jpg)}
+.im-mq-kitchen{background-image:url(assets/30302204b2e77857.jpg)}
+.im-mq-living{background-image:url(assets/81bbe80763063b3f.jpg)}
+.im-mq-web{background-image:url(assets/c76fcfc29f09551d.jpg)}
+.im-nat-aerial{background-image:url(assets/dd4c7d103348a04c.jpg)}
+.im-nat-basement{background-image:url(assets/900bff6e28137a04.jpg)}
+.im-nat-bath{background-image:url(assets/cf41678de00b4e05.jpg)}
+.im-nat-clay{background-image:url(assets/223fdad9c96e50df.jpg)}
+.im-nat-color{background-image:url(assets/f8fc90e14d4112b2.jpg)}
+.im-nat-drone{background-image:url(assets/d1272b7d2c32ffa7.jpg)}
+.im-nat-final{background-image:url(assets/f06ab963b39a695e.jpg)}
+.im-nat-front{background-image:url(assets/63e1a0e0278507d5.jpg)}
+.im-nat-kitchen{background-image:url(assets/c6c09f0094545ac7.jpg)}
+.im-riva-balcony{background-image:url(assets/80311349e9193b79.jpg)}
+.im-riva-bedroom{background-image:url(assets/186086d6a80533a4.jpg)}
+.im-riva-binder{background-image:url(assets/a3f1296fc2424e3d.jpg)}
+.im-riva-booklet{background-image:url(assets/89a3c2a9b9419554.jpg)}
+.im-riva-booklet-digital{background-image:url(assets/2c70c5f27114b1c3.jpg)}
+.im-riva-brand-color{background-image:url(assets/a95d07669974324c.jpg)}
+.im-riva-brand-cover{background-image:url(assets/ff03740f704a6861.jpg)}
+.im-riva-brand-logo{background-image:url(assets/707653cb2464e696.jpg)}
+.im-riva-brand-type{background-image:url(assets/8d8c0a0445177f9b.jpg)}
+.im-riva-brochure{background-image:url(assets/c0fbca1d7a28d8c4.jpg)}
+.im-riva-cbanner{background-image:url(assets/7ffa4cc388f15929.jpg)}
+.im-riva-dining{background-image:url(assets/8fc81f75dd00cc42.jpg)}
+.im-riva-ext{background-image:url(assets/496aeea82eef549a.jpg)}
+.im-riva-facade{background-image:url(assets/7d00b1a3956257dd.jpg)}
+.im-riva-fp{background-image:url(assets/908c832ffe48d854.jpg)}
+.im-riva-kitchen{background-image:url(assets/19b9c3ba2fa36c5b.jpg)}
+.im-riva-living{background-image:url(assets/613b175852393e5b.jpg)}
+.im-riva-ohb{background-image:url(assets/c4de414080f74cd3.jpg)}
+.im-riva-ohb-spread{background-image:url(assets/2b3f98a48f44bc8e.jpg)}
+.im-riva-ohb-sq{background-image:url(assets/3a9de3425c64d26b.jpg)}
+.im-riva-phones{background-image:url(assets/1167855f491f055c.jpg)}
+.im-riva-spread{background-image:url(assets/ede680c3adf9e65f.jpg)}
+.im-riva-web{background-image:url(assets/d24c74da1b1c1c5d.jpg)}
+.im-riva-web-2{background-image:url(assets/fc9b24b917090738.jpg)}
+.im-riva-web-3{background-image:url(assets/99bf83dbf8b60d5d.jpg)}
+</style>
+</head>
+<body>
+<div class="rev" id="rev"><button class="rev-t" id="revt" type="button" onclick="toggleRev()" aria-expanded="false" aria-label="Abrir opções de revisão" title="Opções (O)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path class="i-open" d="M3 5h12M3 9h12M3 13h12"/><path class="i-close" d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg></button><div class="rev-c"><b>OKANE · CASE STUDIES</b><span>Designed pages · four case studies</span><div class="sw"><button id="k1" class="on" onclick="showCase(1)">Aera</button><button id="k2" onclick="showCase(2)">Riva</button><button id="k3" onclick="showCase(3)">Block Realty</button><button id="k4" onclick="showCase(4)">Nathanson</button><span class="sw-sep"></span><button id="vd" class="on" onclick="showView('d')">Desktop</button><button id="vx" onclick="showView('x')">1920</button><button id="vt" onclick="showView('t')">Tablet · 768</button><button id="vm" onclick="showView('m')">Mobile · 390</button><span class="sw-sep"></span><button id="gd" onclick="toggleGrid()" title="Atalho: G">Grid (G)</button></div></div></div>
+<div class="page" id="c1" data-case="1" data-slug="aera">
+  <header class="sh">
+    <a href="#" class="sh-logo" aria-label="Okane Marketing home"><svg class="wm" width="119" height="24" viewBox="0 0 119 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12.1497C0 9.69697 0.484848 7.55793 1.45455 5.73262C2.45276 3.87879 3.83601 2.46702 5.60428 1.49733C7.40107 0.499109 9.48306 0 11.8503 0C14.246 0 16.3422 0.484848 18.139 1.45454C19.9358 2.42424 21.3191 3.82175 22.2888 5.64706C23.2585 7.47237 23.7433 9.61141 23.7433 12.0642C23.7433 14.4884 23.2585 16.5989 22.2888 18.3957C21.3476 20.1925 19.9786 21.5758 18.1818 22.5455C16.4135 23.5151 14.303 24 11.8503 24C9.42602 24 7.31551 23.5151 5.51872 22.5455C3.75045 21.5758 2.38146 20.2068 1.41176 18.4385C0.470588 16.6417 0 14.5455 0 12.1497ZM19.4225 12.0642C19.4225 8.86988 18.7522 6.40285 17.4118 4.6631C16.0713 2.89483 14.2175 2.01069 11.8503 2.01069C9.48306 2.01069 7.64349 2.88057 6.33155 4.62032C5.01961 6.36007 4.36364 8.84135 4.36364 12.0642C4.36364 15.2585 4.99109 17.7112 6.24599 19.4225C7.52941 21.1052 9.3975 21.9465 11.8503 21.9465C14.2745 21.9465 16.1426 21.0909 17.4545 19.3797C18.7665 17.6684 19.4225 15.2299 19.4225 12.0642Z" fill="currentColor"/>
+<path d="M28.0969 19.4225V4.87172L24.375 0.764769H32.1611V12.8342L41.9579 3.97861L39.6905 0.812833H48.2467L37.6798 10.3529L48.7172 23.4866H39.99L41.0167 20.2353L34.7279 12.9198L32.1611 15.2727V20.3636L34.8563 23.4866H26.2146L28.0969 19.4225Z" fill="currentColor"/>
+<path d="M56.5374 24C54.2558 24 52.4305 23.4581 51.0615 22.3743C49.721 21.262 49.0508 19.7647 49.0508 17.8824C49.0508 16.4563 49.4929 15.2442 50.377 14.246C51.2897 13.2193 52.6016 12.4349 54.3128 11.893C56.5089 11.123 59.5036 10.738 63.2968 10.738V8.72727C63.2968 4.07843 61.5143 1.75401 57.9492 1.75401C56.5232 1.75401 55.4251 2.11052 54.6551 2.82353C53.9135 3.50802 53.5285 4.5205 53.5 5.86096C53.443 7.57219 52.8155 8.42781 51.6176 8.42781C51.0472 8.42781 50.5909 8.2139 50.2487 7.7861C49.9064 7.35829 49.7353 6.77362 49.7353 6.03208C49.7353 4.89127 50.1061 3.86453 50.8476 2.95187C51.5891 2.0107 52.6016 1.28342 53.885 0.770054C55.197 0.256685 56.68 0 58.3342 0C61.1863 0 63.3966 0.770054 64.9652 2.31016C66.5624 3.85027 67.361 6.01783 67.361 8.81283V18.6096C67.361 20.0927 67.8886 20.8342 68.9438 20.8342C69.3431 20.8342 69.6426 20.7772 69.8422 20.6631L70.0134 20.8342C69.8993 21.6898 69.557 22.3458 68.9866 22.8021C68.4447 23.2585 67.746 23.4866 66.8904 23.4866C66.0062 23.4866 65.2647 23.2157 64.6658 22.6738C64.0668 22.1319 63.7103 21.4332 63.5963 20.5775C62.9688 21.6613 62.0419 22.5027 60.8155 23.1016C59.6176 23.7005 58.1916 24 56.5374 24ZM58.0775 21.7754C59.2754 21.7754 60.3164 21.4902 61.2005 20.9198C62.1132 20.3494 62.8119 19.5365 63.2968 18.4813V12.107C61.8993 12.107 60.5018 12.221 59.1043 12.4492C57.7353 12.6774 56.6373 12.9768 55.8102 13.3476C54.0989 14.1176 53.2433 15.4296 53.2433 17.2834C53.2433 18.6524 53.6854 19.7504 54.5695 20.5775C55.4537 21.3761 56.623 21.7754 58.0775 21.7754Z" fill="currentColor"/>
+<path d="M73.9308 19.508V4.87701L70.2944 0.812833H77.61V6.45989C78.5226 4.40642 79.7347 2.82353 81.2463 1.71123C82.7579 0.59893 84.4976 0.0427806 86.4656 0.0427806C88.7757 0.0427806 90.544 0.827094 91.7704 2.39572C92.9968 3.96435 93.61 6.23173 93.61 9.19786V20.3209L96.3479 23.4866H87.7062L89.503 19.6364V9.3262C89.503 5.04813 88.0057 2.90909 85.011 2.90909C83.4139 2.90909 81.9879 3.49376 80.733 4.6631C79.4781 5.80392 78.5654 7.37255 77.995 9.36898V20.2353L80.8185 23.4866H72.0912L73.9308 19.508Z" fill="currentColor"/>
+<path d="M101.754 12.0642C101.897 15.1159 102.724 17.4545 104.235 19.0802C105.747 20.6774 107.857 21.4759 110.567 21.4759C112.078 21.4759 113.419 21.1907 114.588 20.6203C115.786 20.0214 117.07 19.0374 118.438 17.6685L118.824 17.9679C117.74 19.9643 116.328 21.4759 114.588 22.5027C112.848 23.5009 110.824 24 108.513 24C106.26 24 104.292 23.5294 102.61 22.5882C100.955 21.6185 99.672 20.2638 98.7594 18.5241C97.8752 16.7558 97.4332 14.7023 97.4332 12.3636C97.4332 9.93939 97.9037 7.80036 98.8449 5.94652C99.7861 4.06417 101.098 2.60963 102.781 1.58289C104.492 0.527629 106.46 0 108.684 0C111.793 0 114.16 1.041 115.786 3.12299C117.44 5.17647 118.239 8.15686 118.182 12.0642H101.754ZM108.513 2.01069C106.517 2.01069 104.92 2.73797 103.722 4.19251C102.524 5.61854 101.854 7.64349 101.711 10.2674H114.417C114.417 7.55793 113.918 5.50446 112.92 4.10695C111.922 2.70945 110.453 2.01069 108.513 2.01069Z" fill="currentColor"/>
+</svg>
+</a>
+    <nav class="sh-nav" aria-label="Main">
+      <a href="#">About</a><a href="#">Solutions <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Resources <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Shop <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#" aria-current="page">Work</a>
+    </nav>
+    <div class="sh-r">
+      <a href="#" class="ic" aria-label="Account"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 9c2.7 0 5.8 1.29 6 2v1H6v-.99c.2-.72 3.3-2.01 6-2.01m0-11C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg></a><a href="#" class="ic" aria-label="Cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg></a>
+      <a href="#" class="btn btn-y sh-cta">Get Started</a>
+      <a href="#" class="ic sh-menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></a>
+    </div>
+  </header>
+  <div class="ctx" aria-hidden="true"><div class="ctx-in wrap"><nav class="ctx-nav" aria-label="Chapters"><a href="#" class="on" onclick="return ctxGo(this,0)">Aera Overview</a><a href="#" class="" onclick="return ctxGo(this,1)">Before we started</a><a href="#" class="" onclick="return ctxGo(this,2)">Working together</a><a href="#" class="" onclick="return ctxGo(this,3)">The materials</a><a href="#" class="" onclick="return ctxGo(this,4)">After launch</a><a href="#" class="" onclick="return ctxGo(this,5)">Numbers</a><a href="#" class="" onclick="return ctxGo(this,6)">Shop this project</a></nav></div><i class="ctx-bar"><b></b></i></div>
+
+  <section class="hero">
+    <div class="hero-bg ph im-aera-ext" role="img" aria-label="Aera"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><h1>Aera</h1></div>
+      <p class="hero-cap">Where South Boston meets the Seaport.</p>
+    </div>
+  </section>
+
+  <section class="sec s2 wrap">
+    <nav class="crumbs2" aria-label="Breadcrumb"><a href="#">Resources</a><span>/</span><a href="#">Case studies</a></nav>
+    <div class="ov">
+    <div class="ov-l">
+      <dl><div><dt>Client</dt><dd>Charles Gate for [developer name]</dd></div><div><dt>Location</dt><dd>South Boston, MA</dd></div><div><dt>Project type</dt><dd>Rentals · 127 residences</dd></div><div><dt>Timeline</dt><dd>12 weeks · Q2</dd></div><div><dt>Investment</dt><dd>$35,000 · <details><summary>See list</summary><ul><li>AI 60s render video</li><li>Architectural renderings</li><li>Full property branding and messaging</li><li>Lifestyle booklet</li><li>Open house brochure</li><li>Marketing floor plans</li><li>Property website</li></ul></details></dd></div></dl>
+      <div class="share"><p class="lbl">Share</p><div class="share-i"><a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a><a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a><a href="#" aria-label="X"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2L4.8 21H1.6l7.5-8.6L1.2 3h6.6l4.6 5.7zm-1.1 16h1.8L6.7 4.9H4.8z"/></svg></a><a href="#" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a></div></div>
+    </div>
+    <div class="ov-r">
+      <h2>A few ingredients, turned into an address people want to live at.</h2>
+      <p>Aera brings 127 residences to 2 H Street, built to Passive House standards with Italian kitchens, European bathrooms and nine-foot ceilings. Its developer is known for building well, and the quality speaks for itself. Charles Gate, which manages leasing, saw that in a competitive market the building also needed a story.</p><p>Here’s how it came together, told by the person who had to lease it.</p>
+    </div>
+  </div>
+    <div class="iv-s"><span class="av">CM</span><p><b>In conversation with Christine Mulvey</b>, Head of Marketing at Charles Gate, which manages leasing at Aera.</p><span class="iv-s-m">10 questions · 4 min read</span></div>
+  </section>
+
+  <div class="wrap iv">
+    <div class="iv-body"><section class="chap" data-part="01"><div class="chap-h"><p class="lbl">Part 01</p><h3>Before we started</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q01 · Okane asks</span><p>What worried you most about the marketing at the start?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q02 · Okane asks</span><p>Which kind of client was Aera’s developer?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q01</span> What worried you most about the marketing at the start?</p><span class="spk">Christine Mulvey</span><p>We’re a property management and leasing company, and our clients tend to go one of two ways. Either they really care about the brand, how it looks and how it feels, or they have no opinions at all and it’s on us to drive the bus forward.</p><p>So the biggest worry is always making sure there’s enough information up front for the brand to come together in an impactful way, and that it reflects the developer’s vision, even when they can’t quite put that vision into words.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q02</span> Which kind of client was Aera’s developer?</p><span class="spk">Christine Mulvey</span><p>This was one of those projects where we had to work harder to draw out their vision. Their thing is that they build really nice buildings in areas where people want to live. They build well, they can charge more because of it, and people are happy to pay because they can see the difference.</p><p>So their view was that the building would sell itself, and they didn’t mind the color we picked. But details like these matter. If you pick red and there’s no red anywhere else in the building, it’s going to feel weird.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Brand identity</p><p class="mod-t"><b>A look the developer didn’t have to pick.</b> One idea carried through everything: where South Boston meets the Seaport.</p></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-aera-a2" role="img" aria-label="Aera brochure opening: Two Neighborhoods. One Address." style="grid-column:span 6;aspect-ratio:16/9"></div><div class="ph im-aera-a3" role="img" aria-label="Aera booklet spread: South Boston on one side, the Seaport on the other" style="grid-column:span 6;aspect-ratio:16/9"></div></div></section><section class="chap" data-part="02"><div class="chap-h"><p class="lbl">Part 02</p><h3>Working together</h3><span class="cnt">3 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q03 · Okane asks</span><p>What has it been like working with us over the years?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q04 · Okane asks</span><p>Honestly, how much of your time did the project take?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q05 · Okane asks</span><p>How do we compare with the other vendors you use?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q03</span> What has it been like working with us over the years?</p><span class="spk">Christine Mulvey</span><p>We’ve worked with you in different ways for at least seven years, and my favorite part is that you feel like an extension of our team. You’re not a vendor I need to manage to protect my bottom line. It feels like my goals are your goals.</p><p>You understand the nuances of working with developers. When a client won’t make a decision or keeps asking for more rounds of feedback, I can go to bat for your work. It feels like a true partnership.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q04</span> Honestly, how much of your time did the project take?</p><span class="spk">Christine Mulvey</span><p>Not a noticeable amount. There were no unnecessary meetings and no unnecessary emails, and you were flexible. At one point I said, “That sign looks great, but we don’t actually have a fence anymore.” That kind of flexibility was really helpful.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q05</span> How do we compare with the other vendors you use?</p><span class="spk">Christine Mulvey</span><p>Some of our properties are 20-unit buildings that can’t afford much, so we end up with very small vendors. They aren’t focused on real estate, so I have to tell them every single thing I need and exactly when I need it.</p><p>Other agencies go the other way. On another building around the same size, everything in the branding agency’s contract was an add-on. They’ll make you a floor plan shell, but they won’t populate it. Populating it costs another $2,500, on top of $2,000 for the shell. So what is the point?</p><p>Having a partner that’s focused on real estate and priced for mid-market and smaller buildings is important. A lot of these buildings won’t win on amenities, so their brand is really all they have. It’s how they tell a better story and stand out.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Marketing floor plans</p><p class="mod-t"><b>Included, not an add-on.</b> Fully populated plans for every residence type, part of the package.</p></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-aera-a6" role="img" aria-label="Aera marketing floor plan, unit 124" style="grid-column:span 6;aspect-ratio:16/9"></div><div class="ph im-aera-a9" role="img" aria-label="Aera floor plan sheets" style="grid-column:span 6;aspect-ratio:16/9"></div></div></section><section class="pq-sec"><figure class="pq"><div class="pq-top"><span>What clients say</span></div><div class="pq-body"><blockquote>“Our renderings were so good that they set the foundation when we launched.”</blockquote><figcaption><span class="pq-av" aria-hidden="true">CM</span><span class="pq-who"><b>Christine Mulvey</b><em>Head of Marketing at Charles Gate</em></span></figcaption></div></figure></section><section class="chap" data-part="03"><div class="chap-h"><p class="lbl">Part 03</p><h3>The materials</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q06 · Okane asks</span><p>Which of the materials impressed you most?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q07 · Okane asks</span><p>Did the leasing materials give the agent what he needed?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q06</span> Which of the materials impressed you most?</p><span class="spk">Christine Mulvey</span><p>The website. It hasn’t been live for long, but it already shows up in AI search summaries. That’s impressive in a market this competitive, especially with no Google reviews behind us. I think it speaks to how well it’s built.</p><p>I wasn’t expecting to get that much out of the website, but we are, and it’s great.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q07</span> Did the leasing materials give the agent what he needed?</p><span class="spk">Christine Mulvey</span><p>The best feedback is that I haven’t heard from the agent at all. When somebody is missing something, they’re very quick to say, “I need this, I need that.” We gave him everything he needed from the start.</p><p>With you, it never feels nickel-and-dimey.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Website</p><p class="mod-t"><b>Built to be found.</b> Residences, the neighborhood and live availability.<a href="https://www.aeraboston.com" class="lnk lnk-b">Visit aeraboston.com<svg class="out" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></p></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-aera-a7" role="img" aria-label="Aera website on a laptop: Where South Boston meets the Seaport" style="grid-column:span 12;aspect-ratio:16/9"></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Leasing materials</p><p class="mod-t"><b>Everything the agent needed, from the start.</b> Lifestyle booklet, open house brochure and marketing floor plans, delivered as one package.</p></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-aera-a1" role="img" aria-label="Aera leasing booklets" style="grid-column:span 6;aspect-ratio:16/9"></div><div class="ph im-aera-a4" role="img" aria-label="Aera lifestyle booklet: neighborhood spread" style="grid-column:span 6;aspect-ratio:16/9"></div></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-aera-a5" role="img" aria-label="Aera open house folders" style="grid-column:span 6;aspect-ratio:16/9"></div><div class="ph im-aera-a8" role="img" aria-label="Aera leasing package box with floor plan and booklet" style="grid-column:span 6;aspect-ratio:16/9"></div></div></section><section class="chap" data-part="04"><div class="chap-h"><p class="lbl">Part 04</p><h3>After launch</h3><span class="cnt">3 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q08 · Okane asks</span><p>How has leasing gone since launch?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q09 · Okane asks</span><p>What would you say to a developer who thinks good marketing is too expensive?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q10 · Okane asks</span><p>What’s the biggest difference we made?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q08</span> How has leasing gone since launch?</p><span class="spk">Christine Mulvey</span><p>Really well. Most people in this market want to move on September 1st. We were due to open on October 1st. That slipped to October 15th, but we’ve held on to most of the leases we signed, because people really like the product.</p><p>Our renderings were so good that they set the foundation when we launched. People still tell me how realistic they are.</p><p>We went out with pretty aggressive pricing, and we’ve been able to hold it. I think that’s because what people see online is a near match to what they find on site, even though the building isn’t finished yet. That doesn’t always happen with renderings.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q09</span> What would you say to a developer who thinks good marketing is too expensive?</p><span class="spk">Christine Mulvey</span><p>You’re going to pay for performance one way or another. Either you pay for marketing that sets you apart in a sea of buildings where anybody could live, or you race to the bottom on price.</p><p>So what’s the goal? Do you want to hold rents, wait a little longer and invest in the channels that bring in the right renters? Or do you want to drop rents, lease up as fast as possible and hope they go up next year?</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q10</span> What’s the biggest difference we made?</p><span class="spk">Christine Mulvey</span><p>You took the few pieces of information we gave you about the neighborhood and the property and built them into a real story, one that connects the building to where it is and makes it a place people want to live, because of what’s inside the building and what’s around it.</p><p>We gave you bits and pieces, a few ingredients, and you turned it into a masterpiece of a meal.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">AI render video</p><p class="mod-t"><b>The building, before it was finished.</b> A 60-second AI render video.</p></div><div class="g-full video"><div class="ph im-aera-living " role="img" aria-label="aera-living" style="aspect-ratio:1600/900"></div><span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vlbl">AI render video · 0:60</span></div></section><section class="mod"><div class="mod-h"><p class="lbl">Renderings</p><p class="mod-t"><b>Close enough to the real thing that renters noticed.</b> Exterior, amenities and residences.</p></div><div class="g-full"><div class="ph im-aera-ext " role="img" aria-label="aera-ext" style="aspect-ratio:2000/1116"></div></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-aera-kitchen " role="img" aria-label="aera-kitchen" style="grid-column:span 7;aspect-ratio:1400/787"></div><div class="ph im-aera-bath " role="img" aria-label="aera-bath" style="grid-column:span 5;aspect-ratio:1000/747"></div></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-aera-bedroom " role="img" aria-label="aera-bedroom" style="grid-column:span 8;aspect-ratio:1400/781"></div><div class="ph im-aera-gym " role="img" aria-label="aera-gym" style="grid-column:span 4;aspect-ratio:1200/1200"></div></div></section><p class="signoff">Christine Mulvey spoke with Tijana Ostojic in October 2026. Answers edited for length and clarity, and approved by Christine before publishing.</p></div>
+  </div>
+
+  <section class="sec wrap stats-sec"><div class="chap-h"><p class="lbl">At a glance</p><h3>The project in numbers</h3><span class="cnt">4 facts</span></div><div class="stats" data-n="4"><div class="stat"><b>127</b><span>residences</span></div><div class="stat"><b>12</b><span>weeks · Q2</span></div><div class="stat"><b>7</b><span>deliverables</span></div><div class="stat"><b>7+</b><span>years working together</span></div></div></section>
+  <section class="sec shop-band">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="serif-l">Shop this project</h2><p>The same products behind Aera, ready for your next building.</p><a href="#" class="btn btn-y push">Add all to cart</a></div>
+      <div class="shop-rail" tabindex="0" aria-label="Products from this project"><article class="sc"><div class="sc-img"><div class="ph im-aera-ext" role="img" aria-label="Exterior rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Exterior rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Exterior rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-aera-kitchen" role="img" aria-label="Interior rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Interior rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Interior rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-aera-living" role="img" aria-label="AI 60s render video" style="aspect-ratio:554/560"></div><span class="rc-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>AI 60s render video</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add AI 60s render video to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-aera-ad" role="img" aria-label="Property branding and messaging" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Property branding and messaging</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Property branding and messaging to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-aera-booklet-sq" role="img" aria-label="Lifestyle booklet" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Lifestyle booklet</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Lifestyle booklet to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-aera-ohb-cover" role="img" aria-label="Open house brochure" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Open house brochure</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Open house brochure to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-aera-fp102" role="img" aria-label="Marketing floor plans" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Marketing floor plans</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Marketing floor plans to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-aera-web" role="img" aria-label="Property website" style="aspect-ratio:554/560"></div><span class="tag tag-homepages">HomePages</span></div><div class="sc-row"><div><h5>Property website</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Property website to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article></div>
+      <div class="shop-ft"><div class="shop-prog" aria-hidden="true"><i></i></div><div class="shop-arr"><button class="sa" onclick="sNav(this,-1)" aria-label="Previous products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M6.5 3.5L2 8l4.5 4.5"/></svg></button><button class="sa" onclick="sNav(this,1)" aria-label="Next products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9.5 3.5L14 8l-4.5 4.5"/></svg></button></div></div>
+    </div>
+  </section>
+
+  <div class="next-wrap" data-next="2">
+  <a href="#" class="next" onclick="showCase(2);return false">
+    <div class="hero-bg ph im-riva-ext" role="img" aria-label="Riva"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><p class="nx-eb">Up next · Case 02 / 04</p><h2>Riva</h2></div>
+      <p class="hero-cap">Where efficient design meets perfect location.</p>
+    </div>
+  <div class="next-hint wrap"><span class="nx-k">Keep scrolling</span><i class="next-bar"><b></b></i><span class="nx-go">Open case <em>→</em></span></div></a>
+  </div>
+
+</div>
+
+
+<div class="page hidden" id="c2" data-case="2" data-slug="riva">
+  <header class="sh">
+    <a href="#" class="sh-logo" aria-label="Okane Marketing home"><svg class="wm" width="119" height="24" viewBox="0 0 119 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12.1497C0 9.69697 0.484848 7.55793 1.45455 5.73262C2.45276 3.87879 3.83601 2.46702 5.60428 1.49733C7.40107 0.499109 9.48306 0 11.8503 0C14.246 0 16.3422 0.484848 18.139 1.45454C19.9358 2.42424 21.3191 3.82175 22.2888 5.64706C23.2585 7.47237 23.7433 9.61141 23.7433 12.0642C23.7433 14.4884 23.2585 16.5989 22.2888 18.3957C21.3476 20.1925 19.9786 21.5758 18.1818 22.5455C16.4135 23.5151 14.303 24 11.8503 24C9.42602 24 7.31551 23.5151 5.51872 22.5455C3.75045 21.5758 2.38146 20.2068 1.41176 18.4385C0.470588 16.6417 0 14.5455 0 12.1497ZM19.4225 12.0642C19.4225 8.86988 18.7522 6.40285 17.4118 4.6631C16.0713 2.89483 14.2175 2.01069 11.8503 2.01069C9.48306 2.01069 7.64349 2.88057 6.33155 4.62032C5.01961 6.36007 4.36364 8.84135 4.36364 12.0642C4.36364 15.2585 4.99109 17.7112 6.24599 19.4225C7.52941 21.1052 9.3975 21.9465 11.8503 21.9465C14.2745 21.9465 16.1426 21.0909 17.4545 19.3797C18.7665 17.6684 19.4225 15.2299 19.4225 12.0642Z" fill="currentColor"/>
+<path d="M28.0969 19.4225V4.87172L24.375 0.764769H32.1611V12.8342L41.9579 3.97861L39.6905 0.812833H48.2467L37.6798 10.3529L48.7172 23.4866H39.99L41.0167 20.2353L34.7279 12.9198L32.1611 15.2727V20.3636L34.8563 23.4866H26.2146L28.0969 19.4225Z" fill="currentColor"/>
+<path d="M56.5374 24C54.2558 24 52.4305 23.4581 51.0615 22.3743C49.721 21.262 49.0508 19.7647 49.0508 17.8824C49.0508 16.4563 49.4929 15.2442 50.377 14.246C51.2897 13.2193 52.6016 12.4349 54.3128 11.893C56.5089 11.123 59.5036 10.738 63.2968 10.738V8.72727C63.2968 4.07843 61.5143 1.75401 57.9492 1.75401C56.5232 1.75401 55.4251 2.11052 54.6551 2.82353C53.9135 3.50802 53.5285 4.5205 53.5 5.86096C53.443 7.57219 52.8155 8.42781 51.6176 8.42781C51.0472 8.42781 50.5909 8.2139 50.2487 7.7861C49.9064 7.35829 49.7353 6.77362 49.7353 6.03208C49.7353 4.89127 50.1061 3.86453 50.8476 2.95187C51.5891 2.0107 52.6016 1.28342 53.885 0.770054C55.197 0.256685 56.68 0 58.3342 0C61.1863 0 63.3966 0.770054 64.9652 2.31016C66.5624 3.85027 67.361 6.01783 67.361 8.81283V18.6096C67.361 20.0927 67.8886 20.8342 68.9438 20.8342C69.3431 20.8342 69.6426 20.7772 69.8422 20.6631L70.0134 20.8342C69.8993 21.6898 69.557 22.3458 68.9866 22.8021C68.4447 23.2585 67.746 23.4866 66.8904 23.4866C66.0062 23.4866 65.2647 23.2157 64.6658 22.6738C64.0668 22.1319 63.7103 21.4332 63.5963 20.5775C62.9688 21.6613 62.0419 22.5027 60.8155 23.1016C59.6176 23.7005 58.1916 24 56.5374 24ZM58.0775 21.7754C59.2754 21.7754 60.3164 21.4902 61.2005 20.9198C62.1132 20.3494 62.8119 19.5365 63.2968 18.4813V12.107C61.8993 12.107 60.5018 12.221 59.1043 12.4492C57.7353 12.6774 56.6373 12.9768 55.8102 13.3476C54.0989 14.1176 53.2433 15.4296 53.2433 17.2834C53.2433 18.6524 53.6854 19.7504 54.5695 20.5775C55.4537 21.3761 56.623 21.7754 58.0775 21.7754Z" fill="currentColor"/>
+<path d="M73.9308 19.508V4.87701L70.2944 0.812833H77.61V6.45989C78.5226 4.40642 79.7347 2.82353 81.2463 1.71123C82.7579 0.59893 84.4976 0.0427806 86.4656 0.0427806C88.7757 0.0427806 90.544 0.827094 91.7704 2.39572C92.9968 3.96435 93.61 6.23173 93.61 9.19786V20.3209L96.3479 23.4866H87.7062L89.503 19.6364V9.3262C89.503 5.04813 88.0057 2.90909 85.011 2.90909C83.4139 2.90909 81.9879 3.49376 80.733 4.6631C79.4781 5.80392 78.5654 7.37255 77.995 9.36898V20.2353L80.8185 23.4866H72.0912L73.9308 19.508Z" fill="currentColor"/>
+<path d="M101.754 12.0642C101.897 15.1159 102.724 17.4545 104.235 19.0802C105.747 20.6774 107.857 21.4759 110.567 21.4759C112.078 21.4759 113.419 21.1907 114.588 20.6203C115.786 20.0214 117.07 19.0374 118.438 17.6685L118.824 17.9679C117.74 19.9643 116.328 21.4759 114.588 22.5027C112.848 23.5009 110.824 24 108.513 24C106.26 24 104.292 23.5294 102.61 22.5882C100.955 21.6185 99.672 20.2638 98.7594 18.5241C97.8752 16.7558 97.4332 14.7023 97.4332 12.3636C97.4332 9.93939 97.9037 7.80036 98.8449 5.94652C99.7861 4.06417 101.098 2.60963 102.781 1.58289C104.492 0.527629 106.46 0 108.684 0C111.793 0 114.16 1.041 115.786 3.12299C117.44 5.17647 118.239 8.15686 118.182 12.0642H101.754ZM108.513 2.01069C106.517 2.01069 104.92 2.73797 103.722 4.19251C102.524 5.61854 101.854 7.64349 101.711 10.2674H114.417C114.417 7.55793 113.918 5.50446 112.92 4.10695C111.922 2.70945 110.453 2.01069 108.513 2.01069Z" fill="currentColor"/>
+</svg>
+</a>
+    <nav class="sh-nav" aria-label="Main">
+      <a href="#">About</a><a href="#">Solutions <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Resources <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Shop <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#" aria-current="page">Work</a>
+    </nav>
+    <div class="sh-r">
+      <a href="#" class="ic" aria-label="Account"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 9c2.7 0 5.8 1.29 6 2v1H6v-.99c.2-.72 3.3-2.01 6-2.01m0-11C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg></a><a href="#" class="ic" aria-label="Cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg></a>
+      <a href="#" class="btn btn-y sh-cta">Get Started</a>
+      <a href="#" class="ic sh-menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></a>
+    </div>
+  </header>
+  <div class="ctx" aria-hidden="true"><div class="ctx-in wrap"><nav class="ctx-nav" aria-label="Chapters"><a href="#" class="on" onclick="return ctxGo(this,0)">Riva Overview</a><a href="#" class="" onclick="return ctxGo(this,1)">Before we started</a><a href="#" class="" onclick="return ctxGo(this,2)">The process</a><a href="#" class="" onclick="return ctxGo(this,3)">The work</a><a href="#" class="" onclick="return ctxGo(this,4)">The verdict</a><a href="#" class="" onclick="return ctxGo(this,5)">Numbers</a><a href="#" class="" onclick="return ctxGo(this,6)">Shop this project</a></nav></div><i class="ctx-bar"><b></b></i></div>
+
+  <section class="hero">
+    <div class="hero-bg ph im-riva-ext" role="img" aria-label="Riva"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><h1>Riva</h1></div>
+      <p class="hero-cap">Where efficient design meets perfect location.</p>
+    </div>
+  </section>
+
+  <section class="sec s2 wrap">
+    <nav class="crumbs2" aria-label="Breadcrumb"><a href="#">Resources</a><span>/</span><a href="#">Case studies</a></nav>
+    <div class="ov">
+    <div class="ov-l">
+      <dl><div><dt>Client</dt><dd>Zanzibar Capital</dd></div><div><dt>Location</dt><dd>Boston Landing, Allston, MA</dd></div><div><dt>Project type</dt><dd>Condos · 32 residences</dd></div><div><dt>Timeline</dt><dd>12 weeks · Q1 2026</dd></div><div><dt>Investment</dt><dd>$30,000 · <details><summary>See list</summary><ul><li>Construction banner</li><li>Architectural renderings</li><li>60s AI rendering video</li><li>Lifestyle booklet</li><li>Open house brochure</li><li>Marketing floor plans</li><li>Property website</li><li>Property branding and messaging</li><li>Social media ad campaign</li></ul></details></dd></div></dl>
+      <div class="share"><p class="lbl">Share</p><div class="share-i"><a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a><a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a><a href="#" aria-label="X"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2L4.8 21H1.6l7.5-8.6L1.2 3h6.6l4.6 5.7zm-1.1 16h1.8L6.7 4.9H4.8z"/></svg></a><a href="#" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a></div></div>
+    </div>
+    <div class="ov-r">
+      <h2>A boutique building that looks ten times its size.</h2>
+      <p>Riva is where efficient design meets perfect location. The boutique building at 120 Braintree Street in Boston Landing has 32 one- and two-bedroom residences designed to feel larger than they are, a private rooftop deck, and Back Bay twelve minutes away by commuter rail.</p><p>Zanzibar Capital is putting in finishes its price point rarely sees: custom cabinetry with hidden channels, engineered oak floors, a Bosch range and refrigerator, and white onyx bathrooms. That only pays off if buyers can see it, long before there’s a model unit to walk through.</p><p>On earlier projects, the team ran the marketing themselves and used our renderings. For Riva, they chose our full marketing package for the first time. Here’s how it went.</p>
+    </div>
+  </div>
+    <div class="iv-s"><span class="av">ED</span><p><b>In conversation with Eric Doroski</b>, Co-Founder and Managing Partner at Zanzibar Capital, the developer behind Riva.</p><span class="iv-s-m">12 questions · 3 min read</span></div>
+  </section>
+
+  <div class="wrap iv">
+    <div class="iv-body"><section class="chap" data-part="01"><div class="chap-h"><p class="lbl">Part 01</p><h3>Before we started</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q01 · Okane asks</span><p>What worried you going in, and why the full package?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q02 · Okane asks</span><p>Was this your first full package? How did it go?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q01</span> What worried you going in, and why the full package?</p><span class="spk">Eric Doroski</span><p>Showing the quality of the product. For the price point, we’re putting in a higher-end fit and finish, and we wanted buyers to be able to see that before those finishes are in a model unit or a sales gallery.</p><p>On our last project together, we only contracted you for renderings and handled the rest of the marketing ourselves. When we heard there was a full marketing package, we thought it would be the best way to show the high-quality product we’re putting in. We’re spending more on it, so we have to see a return on that investment.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q02</span> Was this your first full package? How did it go?</p><span class="spk">Eric Doroski</span><p>It was. Before, we’d only done bits and pieces, or partial renders. The full package was smooth. It was done fast, but there was the right amount of conversation about each step and why we were doing it.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Interior renderings</p><p class="mod-t"><b>The finishes, before the model unit.</b> Engineered oak, white onyx and custom cabinetry with hidden channels.</p></div><div class="g-full"><div class="ph im-riva-kitchen " role="img" aria-label="riva-kitchen" style="aspect-ratio:1600/1195"></div></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-riva-living " role="img" aria-label="riva-living" style="grid-column:span 4;aspect-ratio:1400/1045"></div><div class="ph im-riva-bedroom " role="img" aria-label="riva-bedroom" style="grid-column:span 4;aspect-ratio:1200/896"></div><div class="ph im-riva-dining " role="img" aria-label="riva-dining" style="grid-column:span 4;aspect-ratio:1200/896"></div></div></section><section class="chap" data-part="02"><div class="chap-h"><p class="lbl">Part 02</p><h3>The process</h3><span class="cnt">3 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q03 · Okane asks</span><p>We started with a two-hour workshop. Was it worth the time?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q04 · Okane asks</span><p>Did seeing options up front make decisions easier?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q05 · Okane asks</span><p>How much of your time did the reviews take?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q03</span> We started with a two-hour workshop. Was it worth the time?</p><span class="spk">Eric Doroski</span><p>Definitely. The kickoff put all the options in front of us, with directions to choose from. We’re not the most visually inclined or creative people, but seeing all the color palettes and fonts made it feel like we could pick our project from a well-curated source.</p><p>We’re very happy with where we ended up: the dark red tones, the fonts, the logo. I think it’s an elegant look, and everyone we’ve shown the website to has complimented it.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q04</span> Did seeing options up front make decisions easier?</p><span class="spk">Eric Doroski</span><p>It made the process smoother. Instead of saying, “We don’t like this, let’s do something else,” we could say, “We like this direction better,” or, “Let’s take elements of A and C and blend them.”</p><p>It’s good for time, too. If we kept tweaking, I’m sure we could go in circles forever with fonts and colors. Narrowing it down from the beginning makes it a lot easier.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q05</span> How much of your time did the reviews take?</p><span class="spk">Eric Doroski</span><p>About what we expected. We like to get into the details, since it’s our project and we stand behind it, but the revisions were very quick.</p><p>Adding markups directly to the pages was straightforward. If we have to mark up a PDF and send it back, it takes longer and it’s more likely to get lost. Someone’s more likely to miss something on page 45.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Brand identity</p><p class="mod-t"><b>Picked from a well-curated source.</b> Color palettes, type and logo options to choose from and blend, then one identity: dark red tones and an elegant logo.</p></div><div class="g-full"><div class="ph im-riva-brand-cover " role="img" aria-label="riva-brand-cover" style="aspect-ratio:1600/900"></div></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-riva-brand-logo " role="img" aria-label="riva-brand-logo" style="grid-column:span 4;aspect-ratio:1400/788"></div><div class="ph im-riva-brand-color " role="img" aria-label="riva-brand-color" style="grid-column:span 4;aspect-ratio:1200/675"></div><div class="ph im-riva-brand-type " role="img" aria-label="riva-brand-type" style="grid-column:span 4;aspect-ratio:1200/675"></div></div></section><section class="pq-sec"><figure class="pq"><div class="pq-top"><span>What clients say</span></div><div class="pq-body"><blockquote>“This looks like a professional project ten times the size of what we’re used to.”</blockquote><figcaption><span class="pq-av" aria-hidden="true">ED</span><span class="pq-who"><b>Eric Doroski</b><em>Co-Founder and Managing Partner at Zanzibar Capital</em></span></figcaption></div></figure></section><section class="chap" data-part="03"><div class="chap-h"><p class="lbl">Part 03</p><h3>The work</h3><span class="cnt">4 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q06 · Okane asks</span><p>What went through your head when you first saw the website?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q07 · Okane asks</span><p>Which piece of the work are you proudest to show?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q08 · Okane asks</span><p>How do you feel about the booklet and brochure?</p></div><div class="rcard s-far" data-i="3"><span class="qn">Q09 · Okane asks</span><p>What should the brochure tell Riva’s buyers?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q06</span> What went through your head when you first saw the website?</p><span class="spk">Eric Doroski</span><p>We were impressed by how much it looked like a very high-end condo project. It was well balanced, but far from bland.</p><p>We’d worked together on renders before, so we knew your team would put out very nice renders and make them as realistic as possible. But when we saw the website load, it really felt like we had a great branding tool in front of us.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q07</span> Which piece of the work are you proudest to show?</p><span class="spk">Eric Doroski</span><p>The renderings. We were two years out when we made them. Showing the project in realistic light and its actual setting, a little warmer than the architect’s palette, is big. It even helps us visualize how the project fits together.</p><p>It just feels alive. When I show people the renders on a phone, they think it’s an actual photo and say, “I didn’t realize the project was that far along.” It isn’t. It’s a rendering.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q08</span> How do you feel about the booklet and brochure?</p><span class="spk">Eric Doroski</span><p>I think they look great. The sales launch got pushed by construction delays, so I haven’t held the printed ones yet, but we really like the design.</p><p>Having that thick piece of paper to take home is a lot nicer than a printed black-and-white MLS sheet.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q09</span> What should the brochure tell Riva’s buyers?</p><span class="spk">Eric Doroski</span><p>It has to answer the question every buyer asks: why buy at Riva instead of down the street? An eight- or ten-year-old building might be a little cheaper, but Riva has luxurious touches, and reasons to pay the extra.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Website</p><p class="mod-t"><b>A great branding tool.</b> The finishes, the layouts and Boston Landing, front and center before a single finish is installed.<a href="https://www.rivaboston.com" class="lnk lnk-b">Visit rivaboston.com<svg class="out" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a></p></div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>rivaboston.com</span></div><div class="ph im-riva-web " role="img" aria-label="riva-web" style="aspect-ratio:1568/783"></div></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-riva-web-2 " role="img" aria-label="riva-web-2" style="grid-column:span 6;aspect-ratio:1568/783"></div><div class="ph im-riva-web-3 " role="img" aria-label="riva-web-3" style="grid-column:span 6;aspect-ratio:1568/783"></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Exterior renderings</p><p class="mod-t"><b>“It just feels alive.”</b> 120 Braintree Street in realistic light and its real setting.</p></div><div class="g-full"><div class="ph im-riva-facade " role="img" aria-label="riva-facade" style="aspect-ratio:1800/924"></div></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-riva-ext " role="img" aria-label="riva-ext" style="grid-column:span 6;aspect-ratio:2000/1493"></div><div class="ph im-riva-balcony " role="img" aria-label="riva-balcony" style="grid-column:span 6;aspect-ratio:1200/896"></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Lifestyle booklet and open house brochure</p><p class="mod-t"><b>Something to take home.</b> A world away from a black-and-white MLS printout.</p></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-riva-booklet " role="img" aria-label="riva-booklet" style="grid-column:span 6;aspect-ratio:1400/788"></div><div class="ph im-riva-spread " role="img" aria-label="riva-spread" style="grid-column:span 6;aspect-ratio:1400/788"></div></div><div class="g-full"><div class="ph im-riva-ohb-spread " role="img" aria-label="riva-ohb-spread" style="aspect-ratio:1400/604"></div></div><div class="g-docs g-docs-2"><div class="doc"><div class="ph im-riva-brochure " role="img" aria-label="riva-brochure" style="aspect-ratio:600/783"></div></div><div class="doc"><div class="ph im-riva-fp " role="img" aria-label="riva-fp" style="aspect-ratio:1200/1553"></div></div></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-riva-binder " role="img" aria-label="riva-binder" style="grid-column:span 6;aspect-ratio:1400/788"></div><div class="ph im-riva-booklet-digital " role="img" aria-label="riva-booklet-digital" style="grid-column:span 6;aspect-ratio:1400/788"></div></div></section><section class="chap" data-part="04"><div class="chap-h"><p class="lbl">Part 04</p><h3>The verdict</h3><span class="cnt">3 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q10 · Okane asks</span><p>What would you say to a developer who thinks good marketing is too expensive?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q11 · Okane asks</span><p>What would you tell a developer friend about hiring Okane?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q12 · Okane asks</span><p>What’s the biggest difference we made?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q10</span> What would you say to a developer who thinks good marketing is too expensive?</p><span class="spk">Eric Doroski</span><p>Bad marketing, or not selling a unit, is much more expensive. We could show them how the difference on one sale can pay for the marketing.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q11</span> What would you tell a developer friend about hiring Okane?</p><span class="spk">Eric Doroski</span><p>The full package is great. You’re easier to work with than anyone we’ve used in the past, and it’s nice to have it all in one place.</p><p>Before Okane, we went to different providers for different parts of the marketing process. Now everything is in one place.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q12</span> What’s the biggest difference we made?</p><span class="spk">Eric Doroski</span><p>This looks like a professional project ten times the size of what we’re used to.</p></div></div></div></section><p class="signoff">Eric Doroski spoke with Tijana Ostojic in October 2026. Answers edited for length and clarity, and approved by Eric before publishing.</p></div>
+  </div>
+
+  <section class="sec wrap stats-sec"><div class="chap-h"><p class="lbl">At a glance</p><h3>The project in numbers</h3><span class="cnt">4 facts</span></div><div class="stats" data-n="4"><div class="stat"><b>32</b><span>residences</span></div><div class="stat"><b>12</b><span>weeks · Q1 2026</span></div><div class="stat"><b>9</b><span>deliverables</span></div><div class="stat"><b>$30,000</b><span>investment</span></div></div></section>
+  <section class="sec shop-band">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="serif-l">Shop this project</h2><p>The same products behind Riva, ready for your next building.</p><a href="#" class="btn btn-y push">Add all to cart</a></div>
+      <div class="shop-rail" tabindex="0" aria-label="Products from this project"><article class="sc"><div class="sc-img"><div class="ph im-riva-facade" role="img" aria-label="Exterior rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Exterior rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Exterior rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-kitchen" role="img" aria-label="Interior rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Interior rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Interior rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-living" role="img" aria-label="60s AI rendering video" style="aspect-ratio:554/560"></div><span class="rc-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>60s AI rendering video</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add 60s AI rendering video to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-brand-logo" role="img" aria-label="Property branding and messaging" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Property branding and messaging</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Property branding and messaging to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-booklet" role="img" aria-label="Lifestyle booklet" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Lifestyle booklet</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Lifestyle booklet to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-ohb-sq" role="img" aria-label="Open house brochure" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Open house brochure</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Open house brochure to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-fp" role="img" aria-label="Marketing floor plans" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Marketing floor plans</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Marketing floor plans to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-cbanner" role="img" aria-label="Construction banner" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Construction banner</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Construction banner to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-phones" role="img" aria-label="Social media ad campaign" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Social media ad campaign</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Social media ad campaign to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-riva-web" role="img" aria-label="Property website" style="aspect-ratio:554/560"></div><span class="tag tag-homepages">HomePages</span></div><div class="sc-row"><div><h5>Property website</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Property website to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article></div>
+      <div class="shop-ft"><div class="shop-prog" aria-hidden="true"><i></i></div><div class="shop-arr"><button class="sa" onclick="sNav(this,-1)" aria-label="Previous products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M6.5 3.5L2 8l4.5 4.5"/></svg></button><button class="sa" onclick="sNav(this,1)" aria-label="Next products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9.5 3.5L14 8l-4.5 4.5"/></svg></button></div></div>
+    </div>
+  </section>
+
+  <div class="next-wrap" data-next="3">
+  <a href="#" class="next" onclick="showCase(3);return false">
+    <div class="hero-bg ph im-mq-entry" role="img" aria-label="Block Realty"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><p class="nx-eb">Up next · Case 03 / 04</p><h2>Block Realty</h2></div>
+      <p class="hero-cap">Boston’s multifamily experts. No fragmentation. Just execution.</p>
+    </div>
+  <div class="next-hint wrap"><span class="nx-k">Keep scrolling</span><i class="next-bar"><b></b></i><span class="nx-go">Open case <em>→</em></span></div></a>
+  </div>
+
+</div>
+
+
+<div class="page hidden" id="c3" data-case="3" data-slug="block-realty">
+  <header class="sh">
+    <a href="#" class="sh-logo" aria-label="Okane Marketing home"><svg class="wm" width="119" height="24" viewBox="0 0 119 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12.1497C0 9.69697 0.484848 7.55793 1.45455 5.73262C2.45276 3.87879 3.83601 2.46702 5.60428 1.49733C7.40107 0.499109 9.48306 0 11.8503 0C14.246 0 16.3422 0.484848 18.139 1.45454C19.9358 2.42424 21.3191 3.82175 22.2888 5.64706C23.2585 7.47237 23.7433 9.61141 23.7433 12.0642C23.7433 14.4884 23.2585 16.5989 22.2888 18.3957C21.3476 20.1925 19.9786 21.5758 18.1818 22.5455C16.4135 23.5151 14.303 24 11.8503 24C9.42602 24 7.31551 23.5151 5.51872 22.5455C3.75045 21.5758 2.38146 20.2068 1.41176 18.4385C0.470588 16.6417 0 14.5455 0 12.1497ZM19.4225 12.0642C19.4225 8.86988 18.7522 6.40285 17.4118 4.6631C16.0713 2.89483 14.2175 2.01069 11.8503 2.01069C9.48306 2.01069 7.64349 2.88057 6.33155 4.62032C5.01961 6.36007 4.36364 8.84135 4.36364 12.0642C4.36364 15.2585 4.99109 17.7112 6.24599 19.4225C7.52941 21.1052 9.3975 21.9465 11.8503 21.9465C14.2745 21.9465 16.1426 21.0909 17.4545 19.3797C18.7665 17.6684 19.4225 15.2299 19.4225 12.0642Z" fill="currentColor"/>
+<path d="M28.0969 19.4225V4.87172L24.375 0.764769H32.1611V12.8342L41.9579 3.97861L39.6905 0.812833H48.2467L37.6798 10.3529L48.7172 23.4866H39.99L41.0167 20.2353L34.7279 12.9198L32.1611 15.2727V20.3636L34.8563 23.4866H26.2146L28.0969 19.4225Z" fill="currentColor"/>
+<path d="M56.5374 24C54.2558 24 52.4305 23.4581 51.0615 22.3743C49.721 21.262 49.0508 19.7647 49.0508 17.8824C49.0508 16.4563 49.4929 15.2442 50.377 14.246C51.2897 13.2193 52.6016 12.4349 54.3128 11.893C56.5089 11.123 59.5036 10.738 63.2968 10.738V8.72727C63.2968 4.07843 61.5143 1.75401 57.9492 1.75401C56.5232 1.75401 55.4251 2.11052 54.6551 2.82353C53.9135 3.50802 53.5285 4.5205 53.5 5.86096C53.443 7.57219 52.8155 8.42781 51.6176 8.42781C51.0472 8.42781 50.5909 8.2139 50.2487 7.7861C49.9064 7.35829 49.7353 6.77362 49.7353 6.03208C49.7353 4.89127 50.1061 3.86453 50.8476 2.95187C51.5891 2.0107 52.6016 1.28342 53.885 0.770054C55.197 0.256685 56.68 0 58.3342 0C61.1863 0 63.3966 0.770054 64.9652 2.31016C66.5624 3.85027 67.361 6.01783 67.361 8.81283V18.6096C67.361 20.0927 67.8886 20.8342 68.9438 20.8342C69.3431 20.8342 69.6426 20.7772 69.8422 20.6631L70.0134 20.8342C69.8993 21.6898 69.557 22.3458 68.9866 22.8021C68.4447 23.2585 67.746 23.4866 66.8904 23.4866C66.0062 23.4866 65.2647 23.2157 64.6658 22.6738C64.0668 22.1319 63.7103 21.4332 63.5963 20.5775C62.9688 21.6613 62.0419 22.5027 60.8155 23.1016C59.6176 23.7005 58.1916 24 56.5374 24ZM58.0775 21.7754C59.2754 21.7754 60.3164 21.4902 61.2005 20.9198C62.1132 20.3494 62.8119 19.5365 63.2968 18.4813V12.107C61.8993 12.107 60.5018 12.221 59.1043 12.4492C57.7353 12.6774 56.6373 12.9768 55.8102 13.3476C54.0989 14.1176 53.2433 15.4296 53.2433 17.2834C53.2433 18.6524 53.6854 19.7504 54.5695 20.5775C55.4537 21.3761 56.623 21.7754 58.0775 21.7754Z" fill="currentColor"/>
+<path d="M73.9308 19.508V4.87701L70.2944 0.812833H77.61V6.45989C78.5226 4.40642 79.7347 2.82353 81.2463 1.71123C82.7579 0.59893 84.4976 0.0427806 86.4656 0.0427806C88.7757 0.0427806 90.544 0.827094 91.7704 2.39572C92.9968 3.96435 93.61 6.23173 93.61 9.19786V20.3209L96.3479 23.4866H87.7062L89.503 19.6364V9.3262C89.503 5.04813 88.0057 2.90909 85.011 2.90909C83.4139 2.90909 81.9879 3.49376 80.733 4.6631C79.4781 5.80392 78.5654 7.37255 77.995 9.36898V20.2353L80.8185 23.4866H72.0912L73.9308 19.508Z" fill="currentColor"/>
+<path d="M101.754 12.0642C101.897 15.1159 102.724 17.4545 104.235 19.0802C105.747 20.6774 107.857 21.4759 110.567 21.4759C112.078 21.4759 113.419 21.1907 114.588 20.6203C115.786 20.0214 117.07 19.0374 118.438 17.6685L118.824 17.9679C117.74 19.9643 116.328 21.4759 114.588 22.5027C112.848 23.5009 110.824 24 108.513 24C106.26 24 104.292 23.5294 102.61 22.5882C100.955 21.6185 99.672 20.2638 98.7594 18.5241C97.8752 16.7558 97.4332 14.7023 97.4332 12.3636C97.4332 9.93939 97.9037 7.80036 98.8449 5.94652C99.7861 4.06417 101.098 2.60963 102.781 1.58289C104.492 0.527629 106.46 0 108.684 0C111.793 0 114.16 1.041 115.786 3.12299C117.44 5.17647 118.239 8.15686 118.182 12.0642H101.754ZM108.513 2.01069C106.517 2.01069 104.92 2.73797 103.722 4.19251C102.524 5.61854 101.854 7.64349 101.711 10.2674H114.417C114.417 7.55793 113.918 5.50446 112.92 4.10695C111.922 2.70945 110.453 2.01069 108.513 2.01069Z" fill="currentColor"/>
+</svg>
+</a>
+    <nav class="sh-nav" aria-label="Main">
+      <a href="#">About</a><a href="#">Solutions <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Resources <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Shop <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#" aria-current="page">Work</a>
+    </nav>
+    <div class="sh-r">
+      <a href="#" class="ic" aria-label="Account"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 9c2.7 0 5.8 1.29 6 2v1H6v-.99c.2-.72 3.3-2.01 6-2.01m0-11C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg></a><a href="#" class="ic" aria-label="Cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg></a>
+      <a href="#" class="btn btn-y sh-cta">Get Started</a>
+      <a href="#" class="ic sh-menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></a>
+    </div>
+  </header>
+  <div class="ctx" aria-hidden="true"><div class="ctx-in wrap"><nav class="ctx-nav" aria-label="Chapters"><a href="#" class="on" onclick="return ctxGo(this,0)">Block Realty Overview</a><a href="#" class="" onclick="return ctxGo(this,1)">Before we started</a><a href="#" class="" onclick="return ctxGo(this,2)">Sandbox: the brand at work</a><a href="#" class="" onclick="return ctxGo(this,3)">HomePages</a><a href="#" class="" onclick="return ctxGo(this,4)">The Marquee</a><a href="#" class="" onclick="return ctxGo(this,5)">The verdict</a><a href="#" class="" onclick="return ctxGo(this,6)">Numbers</a><a href="#" class="" onclick="return ctxGo(this,7)">Shop this project</a></nav></div><i class="ctx-bar"><b></b></i></div>
+
+  <section class="hero">
+    <div class="hero-bg ph im-mq-entry" role="img" aria-label="Block Realty"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><h1>Block Realty</h1></div>
+      <p class="hero-cap">Boston’s multifamily experts. No fragmentation. Just execution.</p>
+    </div>
+  </section>
+
+  <section class="sec s2 wrap">
+    <nav class="crumbs2" aria-label="Breadcrumb"><a href="#">Resources</a><span>/</span><a href="#">Case studies</a></nav>
+    <div class="ov">
+    <div class="ov-l">
+      <dl><div><dt>Client</dt><dd>Block Realty</dd></div><div><dt>Location</dt><dd>Boston, MA</dd></div><div><dt>Project type</dt><dd>Sandbox, HomePages, Perfect Renders</dd></div><div><dt>Timeline</dt><dd>Q4 2025 - Q2 2026</dd></div><div><dt>Investment</dt><dd>[Price] · <details><summary>See list</summary><ul><li>Brand strategy</li><li>Brand identity</li><li>Sales pitch deck</li><li>Residential listing deck</li><li>Brochure template</li><li>HomePages website template</li><li>The Marquee: renderings, marketable floor plans, virtual tour</li></ul></details></dd></div></dl>
+      <div class="share"><p class="lbl">Share</p><div class="share-i"><a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a><a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a><a href="#" aria-label="X"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2L4.8 21H1.6l7.5-8.6L1.2 3h6.6l4.6 5.7zm-1.1 16h1.8L6.7 4.9H4.8z"/></svg></a><a href="#" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a></div></div>
+    </div>
+    <div class="ov-r">
+      <h2>From scrambling and messy to organized, cohesive and on brand.</h2>
+      <p>Block Realty covers the full cycle for Boston’s multifamily sector, from acquisition and leasing to management and resale. Our work together isn’t one project but a mix of several, delivered through Sandbox, HomePages and Perfect Renders. We developed their brand strategy and visual identity, created their presentation decks and a property brochure, built HomePages templates for their property websites, and marketed The Marquee.</p><p>Here’s how it came together, in Alyssa’s words.</p>
+    </div>
+  </div>
+    <div class="iv-s"><span class="av">AM</span><p><b>In conversation with Alyssa Melignano</b>, CFO at Block Realty.</p><span class="iv-s-m">12 questions · 3 min read</span></div>
+  </section>
+
+  <div class="wrap iv">
+    <div class="iv-body"><section class="chap" data-part="01"><div class="chap-h"><p class="lbl">Part 01</p><h3>Before we started</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q01 · Okane asks</span><p>What worried you most before working with us?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q02 · Okane asks</span><p>Looking back, was switching to us the right call?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q01</span> What worried you most before working with us?</p><span class="spk">Alyssa Melignano</span><p>We’d worked with another company before, so my biggest worry was that you wouldn’t understand our brand identity, or the brand identities we brought to you, in design or in functionality. For us, brand identity is the number one thing.</p><p>Cohesion was the other concern. We wanted templates we could reuse again and again, so we’d pay for something once and stay organized. I wasn’t sure that was achievable, but it was what we needed most.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q02</span> Looking back, was switching to us the right call?</p><span class="spk">Alyssa Melignano</span><p>It was a very good decision. As a company, it has grounded our brand. You helped us establish it, and now our other projects fit within our brand while having their own identities.</p><p>The brand strategy exercise developed a brand we didn’t know we had. You had to dig deep to make that, and it turned us into a real brand.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Brand identity</p><p class="mod-t"><b>A brand they didn’t know they had.</b> Built from the brand strategy, then carried into everything Block makes.</p></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-block-sales-cover " role="img" aria-label="block-sales-cover" style="grid-column:span 6;aspect-ratio:1091/612"></div><div class="ph im-block-res-cover " role="img" aria-label="block-res-cover" style="grid-column:span 6;aspect-ratio:1091/613"></div></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-block-sales-3 " role="img" aria-label="block-sales-3" style="grid-column:span 4;aspect-ratio:1091/612"></div><div class="ph im-block-sales-6 " role="img" aria-label="block-sales-6" style="grid-column:span 4;aspect-ratio:1091/612"></div><div class="ph im-block-sales-10 " role="img" aria-label="block-sales-10" style="grid-column:span 4;aspect-ratio:1091/612"></div></div></section><section class="chap" data-part="02"><div class="chap-h"><p class="lbl">Part 02</p><h3>Sandbox: the brand at work</h3><span class="cnt">3 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q03 · Okane asks</span><p>Which piece of work are you proudest to show?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q04 · Okane asks</span><p>How much of your time did the projects take?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q05 · Okane asks</span><p>Was there a point where we made your job easier?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q03</span> Which piece of work are you proudest to show?</p><span class="spk">Alyssa Melignano</span><p>The two decks you did for Block are incredible, and they’re what I’m most proud to show, because they are our brand. The HomePages templates and the brochure are close behind.</p><p>Outside of Block’s own work, everything you did for The Marquee was incredible.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q04</span> How much of your time did the projects take?</p><span class="spk">Alyssa Melignano</span><p>A reasonable amount. It had to be a partnership, and it didn’t take more of my time than I was willing to give.</p><p>What we did was set things up to run on their own in the future. To start, you have to spend the time. We reviewed everything together, and none of it could have happened without that back and forth. It took what I would have expected.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q05</span> Was there a point where we made your job easier?</p><span class="spk">Alyssa Melignano</span><p>My job is much easier now. Building websites and making brochures was taking up a lot of my time. The processes you put in place on the Block side have made my job easier.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">Sales decks</p><p class="mod-t"><b>The work Alyssa is proudest to show.</b> A sales pitch deck and a residential listing deck, both in the Block brand.</p></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-block-sales-8 " role="img" aria-label="block-sales-8" style="grid-column:span 6;aspect-ratio:1091/612"></div><div class="ph im-block-res-2 " role="img" aria-label="block-res-2" style="grid-column:span 6;aspect-ratio:1091/612"></div></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-block-res-7 " role="img" aria-label="block-res-7" style="grid-column:span 4;aspect-ratio:1091/612"></div><div class="ph im-block-sales-13 " role="img" aria-label="block-sales-13" style="grid-column:span 4;aspect-ratio:1091/612"></div><div class="ph im-block-res-13 " role="img" aria-label="block-res-13" style="grid-column:span 4;aspect-ratio:1091/612"></div></div></section><section class="pq-sec"><figure class="pq"><div class="pq-top"><span>What clients say</span></div><div class="pq-body"><blockquote>“You took a hole in the ground and built it into a lifestyle, somewhere people would want to live.”</blockquote><figcaption><span class="pq-av" aria-hidden="true">AM</span><span class="pq-who"><b>Alyssa Melignano</b><em>CFO at Block Realty</em></span></figcaption></div></figure></section><section class="chap" data-part="03"><div class="chap-h"><p class="lbl">Part 03</p><h3>HomePages</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q06 · Okane asks</span><p>What feedback have you had on the HomePages websites?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q07 · Okane asks</span><p>Could you go back to working without HomePages?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q06</span> What feedback have you had on the HomePages websites?</p><span class="spk">Alyssa Melignano</span><p>Only positive feedback. The websites look amazing. They’re clean, nice and cohesive. They all fit with our brand, but they take on the brand of the property.</p><p>Any little issues I’ve run into, you have worked out on the back end.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q07</span> Could you go back to working without HomePages?</p><span class="spk">Alyssa Melignano</span><p>I could, but it wouldn’t be fun. Without HomePages, we’d depend on more vendors for every website, which would take more time and cost more. It just wouldn’t be ideal.</p><p>The decks are different. We can’t go back to how they were. The decks we had were so messy. Having them in HomePages is honestly the biggest thing. I don’t want to be back in Canva.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">HomePages property websites</p><p class="mod-t"><b>Clean, nice and cohesive.</b> Every site fits Block’s brand and takes on the brand of the property.</p></div><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>HomePages · property website</span></div><div class="ph im-mq-web " role="img" aria-label="mq-web" style="aspect-ratio:1600/1067"></div></div></section><section class="chap" data-part="04"><div class="chap-h"><p class="lbl">Part 04</p><h3>The Marquee</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q08 · Okane asks</span><p>What did you think of the work on The Marquee?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q09 · Okane asks</span><p>How would you sum up what we did for The Marquee?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q08</span> What did you think of the work on The Marquee?</p><span class="spk">Alyssa Melignano</span><p>We were blown away. The marketable floor plans looked amazing, with the brand incorporated but our mark still where we needed it. The renders are incredible, and the virtual tour render was huge.</p><p>The renders and the virtual tour line up visually, so everything feels very cohesive.</p><p>Carlos is amazing and the most patient person ever. We’d send him a mess, and he’d send back a perfectly wrapped present.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q09</span> How would you sum up what we did for The Marquee?</p><span class="spk">Alyssa Melignano</span><p>On paper, The Marquee looks unreal. You took a hole in the ground and built it into a lifestyle, somewhere people would want to live. That is incredible.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">The Marquee · renderings</p><p class="mod-t"><b>“The renders are incredible.”</b> The Marquee of Auburn.</p></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-mq-ext " role="img" aria-label="mq-ext" style="grid-column:span 6;aspect-ratio:1045/783"></div><div class="ph im-mq-entry " role="img" aria-label="mq-entry" style="grid-column:span 6;aspect-ratio:1400/1045"></div></div><div class="g-cols g2" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-mq-living " role="img" aria-label="mq-living" style="grid-column:span 6;aspect-ratio:1385/783"></div><div class="ph im-mq-kitchen " role="img" aria-label="mq-kitchen" style="grid-column:span 6;aspect-ratio:1388/783"></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">The Marquee · virtual tour</p><p class="mod-t"><b>One visual language.</b> The virtual tour and the renders line up, so everything feels cohesive.</p></div><div class="g-full video"><div class="ph im-mq-dining " role="img" aria-label="mq-dining" style="aspect-ratio:2000/1493"></div><span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vlbl">Virtual tour render</span></div></section><section class="mod"><div class="mod-h"><p class="lbl">The Marquee · marketable floor plans</p><p class="mod-t"><b>On brand, with Block’s mark where it’s needed.</b></p></div><div class="g-docs g-docs-1"><div class="doc"><div class="ph im-mq-fp " role="img" aria-label="mq-fp" style="aspect-ratio:900/781"></div></div></div><div class="g-full"><div class="ph im-mq-detail " role="img" aria-label="mq-detail" style="aspect-ratio:1400/781"></div></div></section><section class="chap" data-part="05"><div class="chap-h"><p class="lbl">Part 05</p><h3>The verdict</h3><span class="cnt">3 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q10 · Okane asks</span><p>Would you recommend Okane to a developer friend?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q11 · Okane asks</span><p>What would you say to someone who thinks good marketing is too expensive?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q12 · Okane asks</span><p>What’s the biggest difference we made?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q10</span> Would you recommend Okane to a developer friend?</p><span class="spk">Alyssa Melignano</span><p>Absolutely. 100%.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q11</span> What would you say to someone who thinks good marketing is too expensive?</p><span class="spk">Alyssa Melignano</span><p>You get what you pay for. Nowadays everything is online, so the first impression has to line up with what you’re trying to sell or rent. You have to make that first impression, and it has to look good.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q12</span> What’s the biggest difference we made?</p><span class="spk">Alyssa Melignano</span><p>Before, we were scrambling to put everything together, and the back end was a mess. Now we’re organized, cohesive and on brand.</p><p>I’m somebody who needs things in specific places, with processes set up and everything looking consistent. We were pulling documents from here and there. You put everything exactly where it needed to be.</p></div></div></div></section><p class="signoff">Alyssa Melignano spoke with Tijana Ostojic in November 2026. Answers edited for length and clarity, and approved by Alyssa before publishing.</p></div>
+  </div>
+
+  <section class="sec wrap stats-sec"><div class="chap-h"><p class="lbl">At a glance</p><h3>The project in numbers</h3><span class="cnt">3 facts</span></div><div class="stats" data-n="3"><div class="stat"><b>3</b><span>Okane services</span></div><div class="stat"><b>9</b><span>months · Q4 2025 – Q2 2026</span></div><div class="stat"><b>7</b><span>deliverables</span></div></div></section>
+  <section class="sec shop-band">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="serif-l">Shop this project</h2><p>The same products behind Block Realty, ready for your next building.</p><a href="#" class="btn btn-y push">Add all to cart</a></div>
+      <div class="shop-rail" tabindex="0" aria-label="Products from this project"><article class="sc"><div class="sc-img"><div class="ph im-mq-ext" role="img" aria-label="Exterior rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Exterior rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Exterior rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-mq-living" role="img" aria-label="Interior rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Interior rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Interior rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-mq-dining" role="img" aria-label="Virtual tour" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Virtual tour</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Virtual tour to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-block-strategy" role="img" aria-label="Brand strategy" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Brand strategy</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Brand strategy to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-block-identity" role="img" aria-label="Brand identity" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Brand identity</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Brand identity to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-block-sales-cover" role="img" aria-label="Sales pitch deck" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Sales pitch deck</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Sales pitch deck to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-block-res-cover" role="img" aria-label="Residential listing deck" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Residential listing deck</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Residential listing deck to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-block-brochure" role="img" aria-label="Brochure template" style="aspect-ratio:554/560"></div><span class="tag tag-blueprint">Blueprint Studio</span></div><div class="sc-row"><div><h5>Brochure template</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Brochure template to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-mq-web" role="img" aria-label="HomePages website template" style="aspect-ratio:554/560"></div><span class="tag tag-homepages">HomePages</span></div><div class="sc-row"><div><h5>HomePages website template</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add HomePages website template to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article></div>
+      <div class="shop-ft"><div class="shop-prog" aria-hidden="true"><i></i></div><div class="shop-arr"><button class="sa" onclick="sNav(this,-1)" aria-label="Previous products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M6.5 3.5L2 8l4.5 4.5"/></svg></button><button class="sa" onclick="sNav(this,1)" aria-label="Next products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9.5 3.5L14 8l-4.5 4.5"/></svg></button></div></div>
+    </div>
+  </section>
+
+  <div class="next-wrap" data-next="4">
+  <a href="#" class="next" onclick="showCase(4);return false">
+    <div class="hero-bg ph im-nat-kitchen" role="img" aria-label="Nathanson Real Estate Group"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><p class="nx-eb">Up next · Case 04 / 04</p><h2>Nathanson Real Estate Group</h2></div>
+      <p class="hero-cap">Ten-plus luxury homes, rendered down to the last detail.</p>
+    </div>
+  <div class="next-hint wrap"><span class="nx-k">Keep scrolling</span><i class="next-bar"><b></b></i><span class="nx-go">Open case <em>→</em></span></div></a>
+  </div>
+
+</div>
+
+
+<div class="page hidden" id="c4" data-case="4" data-slug="nathanson">
+  <header class="sh">
+    <a href="#" class="sh-logo" aria-label="Okane Marketing home"><svg class="wm" width="119" height="24" viewBox="0 0 119 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12.1497C0 9.69697 0.484848 7.55793 1.45455 5.73262C2.45276 3.87879 3.83601 2.46702 5.60428 1.49733C7.40107 0.499109 9.48306 0 11.8503 0C14.246 0 16.3422 0.484848 18.139 1.45454C19.9358 2.42424 21.3191 3.82175 22.2888 5.64706C23.2585 7.47237 23.7433 9.61141 23.7433 12.0642C23.7433 14.4884 23.2585 16.5989 22.2888 18.3957C21.3476 20.1925 19.9786 21.5758 18.1818 22.5455C16.4135 23.5151 14.303 24 11.8503 24C9.42602 24 7.31551 23.5151 5.51872 22.5455C3.75045 21.5758 2.38146 20.2068 1.41176 18.4385C0.470588 16.6417 0 14.5455 0 12.1497ZM19.4225 12.0642C19.4225 8.86988 18.7522 6.40285 17.4118 4.6631C16.0713 2.89483 14.2175 2.01069 11.8503 2.01069C9.48306 2.01069 7.64349 2.88057 6.33155 4.62032C5.01961 6.36007 4.36364 8.84135 4.36364 12.0642C4.36364 15.2585 4.99109 17.7112 6.24599 19.4225C7.52941 21.1052 9.3975 21.9465 11.8503 21.9465C14.2745 21.9465 16.1426 21.0909 17.4545 19.3797C18.7665 17.6684 19.4225 15.2299 19.4225 12.0642Z" fill="currentColor"/>
+<path d="M28.0969 19.4225V4.87172L24.375 0.764769H32.1611V12.8342L41.9579 3.97861L39.6905 0.812833H48.2467L37.6798 10.3529L48.7172 23.4866H39.99L41.0167 20.2353L34.7279 12.9198L32.1611 15.2727V20.3636L34.8563 23.4866H26.2146L28.0969 19.4225Z" fill="currentColor"/>
+<path d="M56.5374 24C54.2558 24 52.4305 23.4581 51.0615 22.3743C49.721 21.262 49.0508 19.7647 49.0508 17.8824C49.0508 16.4563 49.4929 15.2442 50.377 14.246C51.2897 13.2193 52.6016 12.4349 54.3128 11.893C56.5089 11.123 59.5036 10.738 63.2968 10.738V8.72727C63.2968 4.07843 61.5143 1.75401 57.9492 1.75401C56.5232 1.75401 55.4251 2.11052 54.6551 2.82353C53.9135 3.50802 53.5285 4.5205 53.5 5.86096C53.443 7.57219 52.8155 8.42781 51.6176 8.42781C51.0472 8.42781 50.5909 8.2139 50.2487 7.7861C49.9064 7.35829 49.7353 6.77362 49.7353 6.03208C49.7353 4.89127 50.1061 3.86453 50.8476 2.95187C51.5891 2.0107 52.6016 1.28342 53.885 0.770054C55.197 0.256685 56.68 0 58.3342 0C61.1863 0 63.3966 0.770054 64.9652 2.31016C66.5624 3.85027 67.361 6.01783 67.361 8.81283V18.6096C67.361 20.0927 67.8886 20.8342 68.9438 20.8342C69.3431 20.8342 69.6426 20.7772 69.8422 20.6631L70.0134 20.8342C69.8993 21.6898 69.557 22.3458 68.9866 22.8021C68.4447 23.2585 67.746 23.4866 66.8904 23.4866C66.0062 23.4866 65.2647 23.2157 64.6658 22.6738C64.0668 22.1319 63.7103 21.4332 63.5963 20.5775C62.9688 21.6613 62.0419 22.5027 60.8155 23.1016C59.6176 23.7005 58.1916 24 56.5374 24ZM58.0775 21.7754C59.2754 21.7754 60.3164 21.4902 61.2005 20.9198C62.1132 20.3494 62.8119 19.5365 63.2968 18.4813V12.107C61.8993 12.107 60.5018 12.221 59.1043 12.4492C57.7353 12.6774 56.6373 12.9768 55.8102 13.3476C54.0989 14.1176 53.2433 15.4296 53.2433 17.2834C53.2433 18.6524 53.6854 19.7504 54.5695 20.5775C55.4537 21.3761 56.623 21.7754 58.0775 21.7754Z" fill="currentColor"/>
+<path d="M73.9308 19.508V4.87701L70.2944 0.812833H77.61V6.45989C78.5226 4.40642 79.7347 2.82353 81.2463 1.71123C82.7579 0.59893 84.4976 0.0427806 86.4656 0.0427806C88.7757 0.0427806 90.544 0.827094 91.7704 2.39572C92.9968 3.96435 93.61 6.23173 93.61 9.19786V20.3209L96.3479 23.4866H87.7062L89.503 19.6364V9.3262C89.503 5.04813 88.0057 2.90909 85.011 2.90909C83.4139 2.90909 81.9879 3.49376 80.733 4.6631C79.4781 5.80392 78.5654 7.37255 77.995 9.36898V20.2353L80.8185 23.4866H72.0912L73.9308 19.508Z" fill="currentColor"/>
+<path d="M101.754 12.0642C101.897 15.1159 102.724 17.4545 104.235 19.0802C105.747 20.6774 107.857 21.4759 110.567 21.4759C112.078 21.4759 113.419 21.1907 114.588 20.6203C115.786 20.0214 117.07 19.0374 118.438 17.6685L118.824 17.9679C117.74 19.9643 116.328 21.4759 114.588 22.5027C112.848 23.5009 110.824 24 108.513 24C106.26 24 104.292 23.5294 102.61 22.5882C100.955 21.6185 99.672 20.2638 98.7594 18.5241C97.8752 16.7558 97.4332 14.7023 97.4332 12.3636C97.4332 9.93939 97.9037 7.80036 98.8449 5.94652C99.7861 4.06417 101.098 2.60963 102.781 1.58289C104.492 0.527629 106.46 0 108.684 0C111.793 0 114.16 1.041 115.786 3.12299C117.44 5.17647 118.239 8.15686 118.182 12.0642H101.754ZM108.513 2.01069C106.517 2.01069 104.92 2.73797 103.722 4.19251C102.524 5.61854 101.854 7.64349 101.711 10.2674H114.417C114.417 7.55793 113.918 5.50446 112.92 4.10695C111.922 2.70945 110.453 2.01069 108.513 2.01069Z" fill="currentColor"/>
+</svg>
+</a>
+    <nav class="sh-nav" aria-label="Main">
+      <a href="#">About</a><a href="#">Solutions <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Resources <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#">Shop <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.06 5.73L8 8.78 4.94 5.73 4 6.67l4 4 4-4z"/></svg></a><a href="#" aria-current="page">Work</a>
+    </nav>
+    <div class="sh-r">
+      <a href="#" class="ic" aria-label="Account"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 9c2.7 0 5.8 1.29 6 2v1H6v-.99c.2-.72 3.3-2.01 6-2.01m0-11C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg></a><a href="#" class="ic" aria-label="Cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg></a>
+      <a href="#" class="btn btn-y sh-cta">Get Started</a>
+      <a href="#" class="ic sh-menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></a>
+    </div>
+  </header>
+  <div class="ctx" aria-hidden="true"><div class="ctx-in wrap"><nav class="ctx-nav" aria-label="Chapters"><a href="#" class="on" onclick="return ctxGo(this,0)">Nathanson Overview</a><a href="#" class="" onclick="return ctxGo(this,1)">The first project</a><a href="#" class="" onclick="return ctxGo(this,2)">Working together</a><a href="#" class="" onclick="return ctxGo(this,3)">The homes</a><a href="#" class="" onclick="return ctxGo(this,4)">Numbers</a><a href="#" class="" onclick="return ctxGo(this,5)">Shop this project</a></nav></div><i class="ctx-bar"><b></b></i></div>
+
+  <section class="hero">
+    <div class="hero-bg ph im-nat-kitchen" role="img" aria-label="Nathanson Real Estate Group"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><h1>Nathanson Real Estate Group</h1></div>
+      <p class="hero-cap">Ten-plus luxury homes, rendered down to the last detail.</p>
+    </div>
+  </section>
+
+  <section class="sec s2 wrap">
+    <nav class="crumbs2" aria-label="Breadcrumb"><a href="#">Resources</a><span>/</span><a href="#">Case studies</a></nav>
+    <div class="ov">
+    <div class="ov-l">
+      <dl><div><dt>Client</dt><dd>Nathanson Real Estate Group, Keller Williams Realty Central Monmouth</dd></div><div><dt>Location</dt><dd>Monmouth County, NJ</dd></div><div><dt>Project type</dt><dd>Perfect Renders</dd></div><div><dt>Timeline</dt><dd>Ongoing · since 2024</dd></div><div><dt>Investment</dt><dd>[Price] · <details><summary>See list</summary><ul><li>Renderings: clay, color and final edit rounds</li><li>Drone rendering</li><li>AI video</li></ul></details></dd></div></dl>
+      <div class="share"><p class="lbl">Share</p><div class="share-i"><a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a><a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.4 2.6 4.4 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a><a href="#" aria-label="X"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2L4.8 21H1.6l7.5-8.6L1.2 3h6.6l4.6 5.7zm-1.1 16h1.8L6.7 4.9H4.8z"/></svg></a><a href="#" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a></div></div>
+    </div>
+    <div class="ov-r">
+      <h2>Convenient, streamlined, and done exactly the way Justin wants it.</h2>
+      <p>Justin Nathanson has worked with Perfect Renders on more than 10 projects, where we created rendered images and videos for the luxury homes he sells.</p><p>We asked him how we compare with doing it himself in AI, what the process asks of his time, and which homes he’s proudest to show.</p>
+    </div>
+  </div>
+    <div class="iv-s"><span class="av">JN</span><p><b>In conversation with Justin Nathanson</b>, Real Estate Associate at Nathanson Real Estate Group, Keller Williams Realty Central Monmouth.</p><span class="iv-s-m">7 questions · 1 min read</span></div>
+  </section>
+
+  <div class="wrap iv">
+    <div class="iv-body"><section class="chap" data-part="01"><div class="chap-h"><p class="lbl">Part 01</p><h3>The first project</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q01 · Okane asks</span><p>What worried you before your first project, and did we deliver?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q02 · Okane asks</span><p>What was it like seeing your first renders come together?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q01</span> What worried you before your first project, and did we deliver?</p><span class="spk">Justin Nathanson</span><p>My biggest worry was whether you would meet my expectations, and you absolutely did. The renderings came out great.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q02</span> What was it like seeing your first renders come together?</p><span class="spk">Justin Nathanson</span><p>It was exciting and something new. You watch the house come together in stages, from the clay model to color to the final edit.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">From clay to final</p><p class="mod-t"><b>Three rounds, one room.</b> Every rendering moves from a clay model to color, then to final edits.</p></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><figure class="cell" style="grid-column:span 4"><div class="ph im-nat-clay " role="img" aria-label="Clay" style="aspect-ratio:1100/825"></div><figcaption>Clay</figcaption></figure><figure class="cell" style="grid-column:span 4"><div class="ph im-nat-color " role="img" aria-label="Color" style="aspect-ratio:1100/819"></div><figcaption>Color</figcaption></figure><figure class="cell" style="grid-column:span 4"><div class="ph im-nat-final " role="img" aria-label="Final" style="aspect-ratio:1041/783"></div><figcaption>Final</figcaption></figure></div></section><section class="chap" data-part="02"><div class="chap-h"><p class="lbl">Part 02</p><h3>Working together</h3><span class="cnt">3 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q03 · Okane asks</span><p>What stands out about working with us today?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q04 · Okane asks</span><p>What’s it like working with us compared to other agencies?</p></div><div class="rcard s-far" data-i="2"><span class="qn">Q05 · Okane asks</span><p>How much of your own time do the projects take?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q03</span> What stands out about working with us today?</p><span class="spk">Justin Nathanson</span><p>I like the most recent upgrade to your platform. It keeps everything in one place and organized. Your attention to detail is always present, which we appreciate.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q04</span> What’s it like working with us compared to other agencies?</p><span class="spk">Justin Nathanson</span><p>I won’t compare you to another agency. I’ll compare you to ChatGPT and Claude, because, quite frankly, that’s what you’re up against right now. I’ve never used another rendering company, but we have used those tools, and when I need something right away and don’t need custom renderings to scale, the results are great.</p><p>The benefit of working with you is time and customization. It’s convenient. I know it will get done exactly the way I want, or very close to it, so I can focus on everything else. It’s streamlined.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q05</span> How much of your own time do the projects take?</p><span class="spk">Justin Nathanson</span><p>It’s in line with what I expected. Most of the time goes into our own reviews, because my partners and I want every detail to be perfect.</p></div></div></div></section><section class="pq-sec"><figure class="pq"><div class="pq-top"><span>What clients say</span></div><div class="pq-body"><blockquote>“It was our first drone rendering, a beautiful colonial with a pool, and it sold immediately.”</blockquote><figcaption><span class="pq-av" aria-hidden="true">JN</span><span class="pq-who"><b>Justin Nathanson</b><em>Real Estate Associate at Nathanson Real Estate Group</em></span></figcaption></div></figure></section><section class="chap" data-part="03"><div class="chap-h"><p class="lbl">Part 03</p><h3>The homes</h3><span class="cnt">2 questions</span></div><div class="qa-a"><div class="qa-a-l"><div class="qa-a-stick"><div class="deck"><div class="rcard s-cur" data-i="0"><span class="qn">Q06 · Okane asks</span><p>Which projects are you proudest to show?</p></div><div class="rcard s-next" data-i="1"><span class="qn">Q07 · Okane asks</span><p>Would you work with us beyond renders?</p></div></div></div></div><div class="qa-a-r"><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q06</span> Which projects are you proudest to show?</p><span class="spk">Justin Nathanson</span><p>I’d have to say 415 Essex Avenue. It’s a $6 million house, and we put a lot of work into it: a full set of renderings and an AI video. It’s a high-end home, and we made sure every detail was perfect.</p><p>5 Lauren Court was a highlight, too. It was our first drone rendering, a beautiful colonial with a pool, and it sold immediately.</p></div><div class="qa-a-ans"><p class="qa-a-q"><span class="qn">Q07</span> Would you work with us beyond renders?</p><span class="spk">Justin Nathanson</span><p>Yes, absolutely.</p></div></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">415 Essex Avenue</p><p class="mod-t"><b>A $6 million house, every detail perfect.</b> A full set of renderings for a high-end home.</p></div><div class="g-cols" style="grid-template-columns:repeat(12,minmax(0,1fr))"><div class="ph im-nat-front " role="img" aria-label="nat-front" style="grid-column:span 8;aspect-ratio:1043/783"></div><div class="ph im-nat-bath " role="img" aria-label="nat-bath" style="grid-column:span 4;aspect-ratio:582/783"></div></div><div class="g-full"><div class="ph im-nat-basement " role="img" aria-label="nat-basement" style="aspect-ratio:1400/1050"></div></div></section><section class="mod"><div class="mod-h"><p class="lbl">415 Essex Avenue · AI video</p><p class="mod-t"><b>The renderings, brought to life.</b></p></div><div class="g-full video"><div class="ph im-nat-aerial " role="img" aria-label="nat-aerial" style="aspect-ratio:1043/783"></div><span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vlbl">AI video · 415 Essex Avenue</span></div></section><section class="mod"><div class="mod-h"><p class="lbl">5 Lauren Court</p><p class="mod-t"><b>Drone rendering of the property. Sold immediately.</b> A colonial with a pool, seen from above.</p></div><div class="g-full"><div class="ph im-nat-drone " role="img" aria-label="nat-drone" style="aspect-ratio:1043/783"></div></div></section><p class="signoff">Justin Nathanson spoke with Tijana Ostojic in November 2026. Answers edited for length and clarity, and approved by Justin before publishing.</p></div>
+  </div>
+
+  <section class="sec wrap stats-sec"><div class="chap-h"><p class="lbl">At a glance</p><h3>The project in numbers</h3><span class="cnt">3 facts</span></div><div class="stats" data-n="3"><div class="stat"><b>2024</b><span>working together since</span></div><div class="stat"><b>$6M</b><span>415 Essex Avenue, the flagship home</span></div><div class="stat"><b>3</b><span>deliverables</span></div></div></section>
+  <section class="sec shop-band">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="serif-l">Shop this project</h2><p>The same products behind Nathanson Real Estate Group, ready for your next building.</p><a href="#" class="btn btn-y push">Add all to cart</a></div>
+      <div class="shop-rail" tabindex="0" aria-label="Products from this project"><article class="sc"><div class="sc-img"><div class="ph im-nat-front" role="img" aria-label="Exterior rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Exterior rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Exterior rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-nat-clay" role="img" aria-label="Clay renderings" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Clay renderings</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Clay renderings to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-nat-color" role="img" aria-label="Color renderings" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Color renderings</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Color renderings to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-nat-final" role="img" aria-label="Final render edits" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Final render edits</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Final render edits to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-nat-drone" role="img" aria-label="Drone rendering" style="aspect-ratio:554/560"></div><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>Drone rendering</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add Drone rendering to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article><article class="sc"><div class="sc-img"><div class="ph im-nat-aerial" role="img" aria-label="AI video" style="aspect-ratio:554/560"></div><span class="rc-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="tag tag-renders">Perfect Renders</span></div><div class="sc-row"><div><h5>AI video</h5><span class="price">[Price]</span></div><button class="sq" aria-label="Add AI video to cart"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div></article></div>
+      <div class="shop-ft"><div class="shop-prog" aria-hidden="true"><i></i></div><div class="shop-arr"><button class="sa" onclick="sNav(this,-1)" aria-label="Previous products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M6.5 3.5L2 8l4.5 4.5"/></svg></button><button class="sa" onclick="sNav(this,1)" aria-label="Next products"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M9.5 3.5L14 8l-4.5 4.5"/></svg></button></div></div>
+    </div>
+  </section>
+
+  <div class="next-wrap" data-next="1">
+  <a href="#" class="next" onclick="showCase(1);return false">
+    <div class="hero-bg ph im-aera-ext" role="img" aria-label="Aera"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-txt wrap">
+      <div class="hero-l"><p class="nx-eb">Up next · Case 01 / 04</p><h2>Aera</h2></div>
+      <p class="hero-cap">Where South Boston meets the Seaport.</p>
+    </div>
+  <div class="next-hint wrap"><span class="nx-k">Keep scrolling</span><i class="next-bar"><b></b></i><span class="nx-go">Open case <em>→</em></span></div></a>
+  </div>
+
+</div>
+<div class="dev-page hidden" id="dv-x"><div class="dev-wrap"><div class="dev dev-x"><iframe title="1920 preview"></iframe></div><p class="dev-cap">1920 × 1080</p></div></div><div class="dev-page hidden" id="dv-t"><div class="dev-wrap"><div class="dev dev-tab"><iframe title="Tablet preview"></iframe></div><p class="dev-cap">Tablet · 768 × 1024 · scroll inside the frame</p></div></div><div class="dev-page hidden" id="dv-m"><div class="dev-wrap"><div class="dev dev-mob"><iframe title="Mobile preview"></iframe></div><p class="dev-cap">Mobile · 390 × 844 · scroll inside the frame</p></div></div>
+<div class="gridov" aria-hidden="true"><div class="gridov-in"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="gridov-tag"></span></div>
+<script>
+var PAGE_SRC = '<!DOCTYPE html>' + document.documentElement.outerHTML.replace('<html lang="en">', '<html lang="en" data-embed="1">');
+var GRID = false, CUR = 1, VIEW = 'd', N = document.querySelectorAll('.page[data-case]').length;
+function curPage(){ return document.getElementById('c'+CUR); }
+/* volta ao topo ao trocar de case: para a inércia do Lenis, zera a posição e segura a rolagem por um instante, para o momentum do usuário não arrastar o novo case para baixo */
+var RT=null;
+function resetTop(){
+  var L=window.LENIS;
+  if(L){ try{ L.scrollTo(0,{immediate:true,force:true}); L.resize(); L.stop(); }catch(e){} clearTimeout(RT); RT=setTimeout(function(){ try{ L.start(); }catch(e){} },1200); }
+  window.scrollTo(0,0);
+  requestAnimationFrame(function(){ window.scrollTo(0,0); requestAnimationFrame(function(){ window.scrollTo(0,0); }); });
+}
+function render(){
+  var desk = VIEW === 'd';
+  for(var i=1;i<=N;i++){
+    document.getElementById('c'+i).classList.toggle('hidden', !(desk && i === CUR));
+    var k=document.getElementById('k'+i); if(k) k.classList.toggle('on', i === CUR);
+  }
+  ['d','x','t','m'].forEach(function(v){ var b=document.getElementById('v'+v); if(b) b.classList.toggle('on', v === VIEW); });
+  document.getElementById('dv-t').classList.toggle('hidden', VIEW !== 't');
+  document.getElementById('dv-m').classList.toggle('hidden', VIEW !== 'm');
+  document.getElementById('dv-x').classList.toggle('hidden', VIEW !== 'x');
+  fitX();
+  if(!desk){
+    var fr = document.querySelector('#dv-' + VIEW + ' iframe');
+    var doc = PAGE_SRC.replace('data-embed="1"', 'data-embed="1" data-case="' + CUR + '"');
+    if(fr.dataset.case !== String(CUR)){ fr.onload = applyGrid; fr.srcdoc = doc; fr.dataset.case = CUR; }
+  }
+  resetTop();
+  onScroll(); document.querySelectorAll('.rail').forEach(rprog);
+  applyGrid();
+}
+function fitX(){ var b=document.querySelector('#dv-x .dev-x'); if(!b) return; var avail=Math.min(window.innerWidth-48, 1920); var s=avail/1920; b.style.width=(1920*s)+'px'; b.style.height=(1080*s)+'px'; b.firstElementChild.style.transform='scale('+s+')'; var c=document.querySelector('#dv-x .dev-cap'); if(c) c.textContent='1920 × 1080 · shown at '+Math.round(s*100)+'% · scroll inside the frame'; }
+window.addEventListener('resize',fitX);
+
+/* grid overlay toggle: also pushes the state into the tablet / mobile / 1920 preview frames */
+function applyGrid(){
+  var de=document.documentElement;
+  de.classList.toggle('show-grid', GRID);
+  de.classList.toggle('grid-off-parent', VIEW !== 'd');
+  var b=document.getElementById('gd'); if(b) b.classList.toggle('on', GRID);
+  document.querySelectorAll('.dev iframe').forEach(function(f){ try{ f.contentDocument.documentElement.classList.toggle('show-grid', GRID); }catch(e){} });
+}
+function toggleGrid(){ GRID=!GRID; applyGrid(); }
+document.addEventListener('keydown',function(e){ if(document.documentElement.dataset.embed) return; if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))) toggleGrid(); });
+
+/* next-project runway: progress while the last section is pinned; at 100% open the next case (4 -> 1) */
+var NLOCK=false;
+function updNext(){
+  var p=curPage(); if(!p) return;
+  var w=p.querySelector('.next-wrap'); if(!w) return;
+  if(document.documentElement.classList.contains('static')) return;
+  var run=w.offsetHeight-window.innerHeight; if(run<=0) return;
+  var prog=Math.min(1,Math.max(0,-w.getBoundingClientRect().top/run));
+  w.style.setProperty('--np',prog.toFixed(3));
+  if(NLOCK){ if(prog===0) NLOCK=false; return; }
+  if(prog>=0.995){
+    NLOCK=true;
+    var n=+w.dataset.next;
+    try{ history.pushState(null,'','#'+document.getElementById('c'+n).dataset.slug); }catch(e){}
+    showCase(n);
+    setTimeout(function(){ NLOCK=false; },900);
+  }
+}
+window.addEventListener('hashchange',function(){ var h=location.hash.slice(1); for(var i=1;i<=N;i++){ var pg=document.getElementById('c'+i); if(pg&&pg.dataset.slug===h&&i!==CUR){ showCase(i); } } });
+function showCase(n){
+  var go=function(){ CUR = n; render(); };
+  if(n===CUR) return;
+  if(document.startViewTransition && VIEW==='d' && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){ document.startViewTransition(go); }
+  else go();
+}
+function toggleRev(force){ var r=document.getElementById('rev'); if(!r) return; var on=(typeof force==='boolean')?force:!r.classList.contains('open');
+  r.classList.toggle('open',on); var t=document.getElementById('revt'); if(t){ t.setAttribute('aria-expanded',on); t.setAttribute('aria-label',on?'Fechar opções':'Abrir opções de revisão'); }
+  try{ sessionStorage.setItem('okRev',on?'1':'0'); }catch(e){} }
+(function(){ var on=false; try{ on=sessionStorage.getItem('okRev')==='1'; }catch(e){} if(on) toggleRev(true); })();
+document.addEventListener('keydown',function(e){ if(e.target&&/input|textarea|select/i.test(e.target.tagName)) return; if(e.metaKey||e.ctrlKey||e.altKey) return; if(e.key==='o'||e.key==='O') toggleRev(); else if(e.key==='Escape') toggleRev(false); });
+function showView(v){ VIEW = v; render(); }
+
+/* rolodex: the deck follows the answers */
+function setDeck(cards,a){ cards.forEach(function(c,i){ c.className='rcard '+(i===a?'s-cur':i===a-1?'s-past':i===a+1?'s-next':'s-far'); }); }
+function updA(){
+  var p=curPage(); if(!p) return;
+  var mob=window.matchMedia('(max-width:1040px)').matches, st=document.documentElement.classList.contains('static');
+  p.querySelectorAll('.qa-a').forEach(function(w){
+    var ans=w.querySelectorAll('.qa-a-ans'), cards=w.querySelectorAll('.rcard'), a=0, f=0;
+    var HALF = mob ? 34 : 41;   /* the card change ends in the middle of the gap between answers: px 41 of 80 (desktop), half of the 68px gap on tablet/mobile */
+    var line = (mob ? Math.max(w.querySelector('.qa-a-l').getBoundingClientRect().bottom+60, window.innerHeight*0.45) : w.querySelector('.qa-a-stick').getBoundingClientRect().top+0.5) + HALF;
+    var D = mob ? 110 : 220;   /* scroll distance over which the card change plays; it ENDS HALF px before the answer top reaches the card top (middle of the gap) */
+    ans.forEach(function(el,i){
+      var t=el.getBoundingClientRect().top;
+      if(mob ? t<line : t<=line) a=i;
+      if(i>0) f+=Math.min(1,Math.max(0,1-(t-line)/D));
+    });
+    ans.forEach(function(el,i){ el.classList.toggle('is-on',i===a); });
+    setDeck(cards,a);
+    cards.forEach(function(c,i){
+      if(st){ c.style.transform=''; c.style.removeProperty('opacity'); c.style.transition=''; c.style.zIndex=''; return; }
+      var d=Math.max(-1.2,Math.min(1.2,i-f)), ad=Math.min(1,Math.abs(d));
+      c.style.transition='none';
+      c.style.transform = mob ? 'translateY('+(30*d).toFixed(2)+'px) rotateX('+(-60*d).toFixed(2)+'deg) scale('+(1-.06*ad).toFixed(3)+')'
+                              : 'translateY('+(92*d).toFixed(2)+'px) rotateX('+(-42*d).toFixed(2)+'deg) scale('+(1-.1*ad).toFixed(3)+')';
+      c.style.setProperty('opacity',(1-ad).toFixed(3),'important');
+      c.style.zIndex=String(Math.round(10-ad*10));
+    });
+  });
+}
+/* header turns solid once the hero has scrolled away */
+function updHeader(){
+  var p=curPage(); if(!p) return;
+  var h=p.querySelector('.sh'), hero=p.querySelector('.hero');
+  h.classList.toggle('solid', hero.getBoundingClientRect().bottom <= h.offsetHeight + 1);
+}
+/* measured height of the pinned question card, so the last answer keeps it pinned long enough */
+function setQh(){ document.querySelectorAll('.qa-a').forEach(function(w){ var st=w.querySelector('.qa-a-stick'); if(st&&st.offsetHeight) w.style.setProperty('--qh',st.offsetHeight+'px'); }); }
+window.addEventListener('load',setQh); window.addEventListener('resize',setQh); setQh();
+/* v2 · hero parallax */
+function updHero(){ var p=curPage(); if(!p) return; var h=p.querySelector('.hero'); if(!h) return;
+  if(document.documentElement.classList.contains('static')||window.matchMedia('(prefers-reduced-motion: reduce)').matches){ h.style.setProperty('--hy','0px'); h.style.setProperty('--ty','0px'); return; }
+  var r=h.getBoundingClientRect(), s=Math.min(Math.max(-r.top,0),h.offsetHeight);
+  h.style.setProperty('--hy',(s*0.7).toFixed(1)+'px');
+  /* texto: velocidade m calculada para que, quando a próxima seção o cobrir por completo, o topo do texto esteja em 75% da altura da janela */
+  var tt=1e9; h.querySelectorAll('.hero-txt h1,.hero-txt .hero-cap').forEach(function(e){ var y=0,n=e; while(n&&n!==h){ y+=n.offsetTop; n=n.offsetParent; } if(y<tt) tt=y; });
+  var vh=window.innerHeight, m=Math.max(0,Math.min(.95,(h.offsetHeight-tt)/(.25*vh)));
+  h.style.setProperty('--ty',(s*m).toFixed(1)+'px'); }
+/* v2 · barra de contexto: parte atual, progresso e próximo case */
+function ctxTargets(p){ return [p.querySelector('.s2')].concat([].slice.call(p.querySelectorAll('.chap')),[p.querySelector('.stats-sec'),p.querySelector('.shop-band')]); }
+function updCtx(){ var p=curPage(); if(!p) return; var c=p.querySelector('.ctx'), h=p.querySelector('.sh'), hero=p.querySelector('.hero'); if(!c||!h||!hero) return;
+  var nw=p.querySelector('.next-wrap'), nt=nw?nw.getBoundingClientRect().top:1e9;
+  var on=hero.getBoundingClientRect().bottom <= h.offsetHeight + 1 && nt > window.innerHeight*0.97; c.classList.toggle('on',on); c.setAttribute('aria-hidden',on?'false':'true'); if(!on) return;
+  var probe=window.innerHeight*0.4, idx=0, T=ctxTargets(p);
+  T.forEach(function(t,i){ if(t && t.getBoundingClientRect().top<=probe) idx=i; });
+  var nav=c.querySelector('.ctx-nav'), L=nav.querySelectorAll('a');
+  L.forEach(function(a,i){ var o=i===idx; if(a.classList.contains('on')!==o){ a.classList.toggle('on',o); if(o){ a.setAttribute('aria-current','location'); if(nav.scrollWidth>nav.clientWidth+2) nav.scrollTo({left:Math.max(0,a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2),behavior:'smooth'}); } else a.removeAttribute('aria-current'); } });
+  var w=p.querySelector('.next-wrap'), hb=hero.getBoundingClientRect().bottom, wt=w?w.getBoundingClientRect().top:hb+window.innerHeight*3;
+  var total=Math.max(1,(wt-hb)-window.innerHeight), pos=Math.min(1,Math.max(0,(0-hb)/total));
+  c.style.setProperty('--cp',pos.toFixed(3)); }
+function ctxGo(a,i){ var p=curPage(); if(!p) return false; var t=ctxTargets(p)[i]; if(!t) return false; var hh=p.querySelector('.sh').offsetHeight, sp=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sp'))||80;
+  var off = i===0 ? Math.max(0,hh-sp) : hh+24;
+  var y=t.getBoundingClientRect().top+window.pageYOffset-off; if(window.LENIS){ var dist=Math.abs(y-window.pageYOffset); window.LENIS.scrollTo(Math.max(0,y),{duration:Math.min(2.4,Math.max(1,.9+dist/3500)),easing:function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}}); } else window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); return false; }
+function sProg(r){ var ft=r.parentNode.querySelector('.shop-prog i'); if(!ft||!r.clientWidth) return; var max=r.scrollWidth-r.clientWidth, vis=r.scrollWidth?r.clientWidth/r.scrollWidth:1;
+  ft.style.width=(vis*100)+'%'; ft.style.left=(max>0?(r.scrollLeft/max)*(100-vis*100):0)+'%'; var bs=r.parentNode.querySelectorAll('.sa'); if(bs.length===2){ bs[0].disabled=r.scrollLeft<=1; bs[1].disabled=r.scrollLeft>=max-1; } }
+function sNav(b,d){ var r=b.closest('.wrap').querySelector('.shop-rail'), c=r.querySelector('.sc'), g=parseFloat(getComputedStyle(r).columnGap)||32, w=c.offsetWidth+g, per=Math.max(1,Math.round((r.clientWidth+g)/w)); r.scrollBy({left:d*per*w,behavior:'smooth'}); }
+function updShop(){ var p=curPage(); if(!p) return; var r=p.querySelector('.shop-rail'); if(r) sProg(r); }
+document.addEventListener('scroll',function(e){ var t=e.target; if(t&&t.classList&&t.classList.contains('shop-rail')) sProg(t); },{passive:true,capture:true});
+window.addEventListener('resize',updShop);
+function onScroll(){ updA(); updHeader(); updHero(); updCtx(); updShop(); updNext(); }
+window.addEventListener('scroll',onScroll,{passive:true});
+document.addEventListener('scroll',onScroll,{passive:true,capture:true});
+/* keep the deck in step even when the page is scrolled by a host container */
+var LAST='';
+(function loop(){ var p=curPage(); if(p){ var a=p.querySelector('.qa-a-ans'); var k=a?Math.round(a.getBoundingClientRect().top)+':'+innerHeight:''; if(k!==LAST){ LAST=k; onScroll(); } } requestAnimationFrame(loop); })();
+/* if the host shows the page at full height (nothing scrolls inside), sticky cards can't work: show each question with its answer */
+function checkStatic(){ var de=document.documentElement; de.classList.toggle('static', innerHeight > 2400); }
+window.addEventListener('load',checkStatic); window.addEventListener('resize',checkStatic);
+window.addEventListener('resize',onScroll);
+
+/* delivered rails */
+function rprog(rail){
+  var progB = rail.parentNode.querySelector('.prog-b'); if(!progB) return;
+  var max = rail.scrollWidth - rail.clientWidth, vis = rail.scrollWidth ? rail.clientWidth / rail.scrollWidth : 1;
+  progB.style.width = (vis*100) + '%';
+  progB.style.left = (max > 0 ? (rail.scrollLeft/max)*(100-vis*100) : 0) + '%';
+}
+function rl(btn, d){ var rail = btn.closest('section').querySelector('.rail'); var c=rail.querySelector('.rc'); var gap=parseFloat(getComputedStyle(rail).columnGap)||16; rail.scrollBy({left:d*(c.offsetWidth+gap), behavior:'smooth'}); }
+document.querySelectorAll('.rail').forEach(function(r){ r.addEventListener('scroll', function(){ rprog(r); }, {passive:true}); });
+window.addEventListener('resize', function(){ document.querySelectorAll('.rail').forEach(rprog); });
+
+var EMB = document.documentElement.dataset.case;
+if(EMB){ CUR = +EMB; VIEW = 'd'; } else { var H=location.hash.slice(1); for(var i=1;i<=N;i++){ var pg=document.getElementById('c'+i); if(pg&&pg.dataset.slug===H) CUR=i; } }
+render(); checkStatic();
+</script>
+<script>/* Lenis 1.3.27 (MIT) */
+(function(){var e=`1.3.27`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.round(this.value)===Math.round(this.to)&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e));var p=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:p=.1,infinite:m=!1,orientation:h=`vertical`,gestureOrientation:g=h===`horizontal`?`both`:`vertical`,touchMultiplier:_=1,wheelMultiplier:v=1,autoResize:y=!0,prevent:b,virtualScroll:x,overscroll:S=!0,autoRaf:C=!1,anchors:w=!1,autoToggle:T=!1,allowNestedScroll:E=!1,__experimental__naiveDimensions:D=!1,naiveDimensions:O=D,stopInertiaOnNavigate:k=!1,respectReducedMotion:A=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,h===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),(!t||t===document.documentElement)&&(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:p,infinite:m,gestureOrientation:g,orientation:h,touchMultiplier:_,wheelMultiplier:v,autoResize:y,prevent:b,virtualScroll:x,overscroll:S,autoRaf:C,anchors:w,autoToggle:T,allowNestedScroll:E,naiveDimensions:O,stopInertiaOnNavigate:k,respectReducedMotion:A},this.dimensions=new s(t,n,{autoResize:y}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:_,wheelMultiplier:v}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}if(this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)){this.reset();return}};onPointerDown=e=>{e.button===1&&this.reset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.reset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0;if(o||s)return;let c=r.composedPath();c=c.slice(0,c.indexOf(this.rootElement));let l=this.options.prevent,u=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(c.find(e=>e instanceof HTMLElement&&(typeof l==`function`&&l?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||u===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||u===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n}))))return;if(this.isStopped||this.isLocked){r.cancelable&&r.preventDefault();return}if(!(this.options.syncTouch&&i||this.options.smoothWheel&&a)){this.isScrolling=`native`,this.animate.stop(),r.lenisStopPropagation=!0;return}let d=n;this.options.gestureOrientation===`both`?d=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(d=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&n>0||this.animatedScroll===this.limit&&n<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let f=i&&this.options.syncTouch,p=i&&r.type===`touchend`;p&&(d=Math.sign(d)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+d,{programmatic:!1,...f?{lerp:p?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent){this._preventNextNativeScrollEvent=!1;return}if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.velocity!==0&&(this._resetVelocityTimeout=setTimeout(()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()},400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){if(this.isStopped){if(this.options.autoToggle){this.rootElement.style.removeProperty(`overflow`);return}this.internalStart()}}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){if(!this.isStopped){if(this.options.autoToggle){this.rootElement.style.setProperty(`overflow`,`clip`);return}this.internalStop()}}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=e=>{let t=e-(this.time||e);this.time=e,this.animate.advance(t*.001),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))};scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this.isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);if(m===this.targetScroll){l?.(this),u?.(this);return}if(this.userData=p??{},r){this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()});return}a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.reset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}})}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)?!0:(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=p,globalThis.Lenis.prototype=p.prototype})();
+//# sourceMappingURL=lenis.min.js.map
+(function(){ if(!window.Lenis||window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var L=new Lenis({duration:1.1,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},smoothWheel:true,syncTouch:false});
+  window.LENIS=L; function raf(t){ L.raf(t); requestAnimationFrame(raf); } requestAnimationFrame(raf); })();
+</script>
+
+</body>
+</html>
