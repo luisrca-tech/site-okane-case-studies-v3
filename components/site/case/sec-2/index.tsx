@@ -2,7 +2,7 @@ import type { ItemCase } from '@/lib/site/colecoes/case'
 import './sec-2.css'
 
 export default function SecaoSec2({ item }: { item: ItemCase }) {
-  const s = item.campos.sec[0]
+  const s = item.campos.sec.find((x) => x.stats_stat_1_b)
   if (!s) return null
   const stats = ([1, 2, 3, 4] as const)
     .map((n) => ({ b: s[`stats_stat_${n}_b`], span: s[`stats_stat_${n}_span`] }))
