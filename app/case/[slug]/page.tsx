@@ -5,7 +5,7 @@
  */
 import { notFound } from 'next/navigation'
 import { RaizDoItem } from '@/components/naranja/RaizDoItem'
-import SecaoSh from '@/components/site/case/sh'
+import Header from '@/components/site/layout/header'
 import SecaoCtx from '@/components/site/case/ctx'
 import SecaoHero from '@/components/site/case/hero'
 import SecaoSec from '@/components/site/case/sec'
@@ -36,7 +36,7 @@ export default async function Pagina({ params }: Props) {
   if (!item) notFound()
   return (
     <RaizDoItem raiz={item.raiz}>
-      <SecaoSh item={item} />
+      <Header item={item} />
       <SecaoCtx item={item} />
       <SecaoHero item={item} />
       <SecaoSec item={item} />

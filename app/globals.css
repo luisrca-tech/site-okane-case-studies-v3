@@ -8,6 +8,20 @@
   --nw-foco: #ff6a13;
 }
 
+@font-face { font-family: "STK Bureau Serif"; src: url("/assets/e4da2ecd329180e4.woff2") format("woff2"); font-weight: 300 400; font-display: swap; }
+@font-face { font-family: "Stack Sans Headline"; src: url("/assets/b67788a116d7dcbb.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
+:root { --sp: 80px; --white: #fff; --canvas: #fafafa; --paper: #f7f7f0; --paper-2: #f1f0e8; --ink: #242424; --ink-2: #5a5a5a; --ink-3: #6b6b65; --line: #e6e4dc; --rule: #d9d9d9; --stroke: #ddd; --yellow: #fde277; --gold: #f7c64f; --coral: #f1563c; --blue: #bbd0e4; --teal: #a7c4c2; --serif: "STK Bureau Serif","Stack Sans Headline","Helvetica Neue",Arial,sans-serif; --sans: "Stack Sans Headline","Helvetica Neue",Arial,sans-serif; --g: 40px; --r: 8px; --hh: 74px; --gut: 32px; --ctxh: 44px; }
+* { box-sizing: border-box; }
+html { text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: rgba(36, 36, 36, 0.22) transparent; scrollbar-gutter: stable; }
+body { margin: 0px; background: var(--white); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0px 26px; border-radius: var(--r); border: 1px solid transparent; font-size: 16px; text-decoration: none; white-space: nowrap; cursor: pointer; background: none; }
+.btn-y { background: var(--yellow); color: var(--ink); }
+.btn-y:hover { filter: brightness(0.96); }
+@media (max-width: 1040px) { :root { --g: 24px; --hh: 64px; --gut: 16px; --sp: 56px; } }
+@media (max-width: 640px) { :root { --g: 16px; --ctxh: 40px; } }
+html.lenis, html.lenis body { height: auto; }
+
 html {
   background: var(--nw-fundo);
   color: var(--nw-texto);

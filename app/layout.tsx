@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { HashRedirect } from '@/components/naranja/HashRedirect'
+import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Tracking } from '@/components/naranja/Tracking'
 import { TrackingNoscript } from '@/components/naranja/TrackingNoscript'
 import { envPublico } from '@/lib/naranja/env'
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Pular para o conteúdo
         </a>
         <div id="conteudo">{children}</div>
+        <SmoothScroll />
         <HashRedirect mapa={hashes} />
         <Tracking plano={plano} textos={site.consentimento} />
       </body>
