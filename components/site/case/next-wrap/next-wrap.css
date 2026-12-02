@@ -1,0 +1,22 @@
+.next { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(520px, 90svh); overflow: hidden; color: var(--white); text-decoration: none; }
+.next h2 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1.05; letter-spacing: -0.03em; margin: 0px; text-wrap: balance; }
+.next-wrap { position: relative; height: calc(160svh); }
+.next-wrap .next { position: sticky; top: 0px; height: 100svh; min-height: 0px; }
+.next-wrap .next .hero-bg { transform: scale(calc(1 + var(--np,0) * .06)); transform-origin: 50% 50%; will-change: transform; }
+.next-wrap .next .hero-shade { background: linear-gradient(rgba(0, 0, 0, 0.28) 0px, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.42) 100%); }
+.next-wrap .next h2 { font-size: 64px; }
+.next-hint { position: absolute; left: 0px; right: 0px; bottom: 0px; padding-bottom: 28px; display: flex; align-items: center; gap: 20px; font-size: 12px; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.88); }
+.next-hint b { font-weight: 400; color: rgb(255, 255, 255); }
+.next-bar { flex: 1 1 0%; height: 2px; background: rgba(255, 255, 255, 0.3); position: relative; display: block; }
+.next-bar b { position: absolute; left: 0px; top: 0px; bottom: 0px; width: calc(var(--np,0) * 100%); background: rgb(255, 255, 255); }
+.nx-eb { margin: 0px 0px 20px; font-size: 12px; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.92); }
+.nx-eb::before { content: ""; display: inline-block; width: 32px; height: 1px; background: rgb(255, 255, 255); vertical-align: middle; margin-right: 14px; }
+.next-hint .nx-k { white-space: nowrap; }
+.next-hint .nx-go { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0px 16px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 8px; color: rgb(255, 255, 255); transition: background 0.25s, color 0.25s; }
+.next-hint .nx-go em { font-style: normal; display: inline-block; transition: transform 0.25s; }
+.next:hover .nx-go { background: rgb(255, 255, 255); color: var(--ink); }
+.next:hover .nx-go em { transform: translateX(4px); }
+.next-wrap .next .hero-txt { padding-bottom: 112px; }
+@media (max-width: 1040px) { .next-wrap .next h2 { font-size: 48px; } .next-wrap .next .hero-txt { padding-bottom: 104px; } }
+@media (max-width: 640px) { .next-wrap .next h2 { font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .next-wrap .next .hero-bg { transform: none; } }
