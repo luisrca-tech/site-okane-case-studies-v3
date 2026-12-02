@@ -2,6 +2,8 @@
 .next h2 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1.05; letter-spacing: -0.03em; margin: 0px; text-wrap: balance; }
 .next-wrap { position: relative; height: calc(160svh); }
 .next-wrap .next { position: sticky; top: 0px; height: 100svh; min-height: 0px; }
+.next-wrap .next .hero-bg { position: absolute; inset: 0px; border-radius: 0px; height: 100%; }
+.next-wrap .next .hero-shade { position: absolute; inset: 0px; }
 .next-wrap .next .hero-bg { transform: scale(calc(1 + var(--np,0) * .06)); transform-origin: 50% 50%; will-change: transform; }
 .next-wrap .next .hero-shade { background: linear-gradient(rgba(0, 0, 0, 0.28) 0px, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.42) 100%); }
 .next-wrap .next h2 { font-size: 64px; }
