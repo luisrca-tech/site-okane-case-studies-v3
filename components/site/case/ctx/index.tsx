@@ -1,10 +1,9 @@
 import type { ItemCase } from '@/lib/site/colecoes/case'
+import CtxBar from './ctx-bar'
+import './ctx.css'
 
-/**
- * Unit `case-ctx`: section `ctx` of every item of `case`. Generated stub:
- * the PORT replaces it with the ported section and renders every item-specific value from
- * `item.campos` (texts, images, links), never from text written here.
- */
-export default function SecaoCtx(_: { item: ItemCase }) {
-  return null
+export default function SecaoCtx({ item }: { item: ItemCase }) {
+  const c = item.campos
+  const links = [c.ctx_ctx_in_ctx_nav_on, ...c.ctx_ctx_in_ctx_nav.map((e) => e.link)]
+  return <CtxBar links={links} />
 }

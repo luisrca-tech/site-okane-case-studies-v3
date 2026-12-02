@@ -1,0 +1,14 @@
+.ctx-in.wrap { padding-left: var(--g); padding-right: var(--g); max-width: calc(1728px + 2 * var(--g)); margin-left: auto; margin-right: auto; }
+.ctx { position: fixed; inset: auto 0px 0px; margin: 0px; z-index: 49; height: calc(var(--ctxh) + env(safe-area-inset-bottom,0px)); padding-bottom: env(safe-area-inset-bottom,0px); background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); border-bottom: 0px; border-top: 1px solid var(--line,#e4e3dc); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s; }
+.ctx.on { opacity: 1; visibility: visible; transform: none; }
+.ctx-in { height: var(--ctxh); display: flex; align-items: center; gap: 0px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.ctx-bar { position: absolute; left: 0px; right: 0px; top: -1px; bottom: auto; height: 2px; background: none; display: block; }
+.ctx-bar b { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: 0px 50%; transform: scaleX(var(--cp,0)); }
+@media (max-width: 640px) { .ctx-in { gap: 0px; font-size: 11px; } }
+.ctx-nav { display: flex; align-items: center; flex: 1 1 0%; min-width: 0px; height: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.ctx-nav a { display: inline-flex; align-items: center; height: 100%; flex: 0 0 auto; text-decoration: none; opacity: 0.5; color: var(--ink); transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.ctx-nav a + a::before { content: ""; flex: 0 0 auto; width: 5px; height: 5px; border-top: 1.2px solid rgb(154, 154, 154); border-right: 1.2px solid rgb(154, 154, 154); transform: rotate(45deg); margin: 0px 16px 0px 10px; }
+.ctx-nav a:hover { opacity: 0.85; }
+.ctx-nav a.on { opacity: 1; text-decoration: none; }
+@media (max-width: 1040px) { .ctx-nav { mask-image: linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 28px), transparent); } }
+@media (prefers-reduced-motion: reduce) { .ctx-nav a { transition: none; } }
