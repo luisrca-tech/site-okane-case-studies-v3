@@ -1,7 +1,65 @@
 'use client'
 
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, createContext, useContext, useEffect, useRef, useState } from 'react'
 import { DragRail } from '@/components/naranja/DragRail'
+
+const Carrinho = createContext<{ add: Set<number>; toggle: (i: number) => void; all: () => void; todos: boolean }>({
+  add: new Set(),
+  toggle: () => {},
+  all: () => {},
+  todos: false,
+})
+
+export function CarrinhoProvider({ total, children }: { total: number; children: ReactNode }) {
+  const [add, setAdd] = useState<Set<number>>(new Set())
+  const toggle = (i: number) =>
+    setAdd((p) => {
+      const n = new Set(p)
+      if (n.has(i)) n.delete(i)
+      else n.add(i)
+      return n
+    })
+  const all = () => setAdd(new Set(Array.from({ length: total }, (_, i) => i)))
+  return <Carrinho.Provider value={{ add, toggle, all, todos: total > 0 && add.size === total }}>{children}</Carrinho.Provider>
+}
+
+export function AddTodos({ href, texto }: { href: string; texto: string }) {
+  const c = useContext(Carrinho)
+  return (
+    <a
+      href={href}
+      className="btn btn-y push"
+      role="button"
+      aria-live="polite"
+      onClick={(e) => {
+        e.preventDefault()
+        c.all()
+      }}
+    >
+      {c.todos ? 'Added to cart' : texto}
+    </a>
+  )
+}
+
+export function AddBtn({ i, nome }: { i: number; nome: string }) {
+  const c = useContext(Carrinho)
+  const on = c.add.has(i)
+  return (
+    <button
+      type="button"
+      className="sq"
+      aria-pressed={on}
+      aria-label={`${on ? 'Remove' : 'Add'} ${nome} ${on ? 'from' : 'to'} cart`}
+      onClick={() => c.toggle(i)}
+    >
+      {on ? (
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5" /></svg>
+      ) : (
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M8 3v10M3 8h10" /></svg>
+      )}
+    </button>
+  )
+}
 
 export function ShopRail({ children }: { children: ReactNode }) {
   const caixa = useRef<HTMLDivElement>(null)

@@ -1,5 +1,5 @@
 import type { ItemCase } from '@/lib/site/colecoes/case'
-import { ShopRail } from './shop'
+import { AddBtn, AddTodos, CarrinhoProvider, ShopRail } from './shop'
 import './sec-3.css'
 
 function classeTag(t: string) {
@@ -22,16 +22,13 @@ export default function SecaoSec3({ item }: { item: ItemCase }) {
     }))
     .filter((c) => c.h5)
   return (
+    <CarrinhoProvider total={cards.length}>
     <section className="sec shop-band">
       <div className="wrap">
         <div className="sec-h">
           <h2 className="serif-l">{s.wrap_sec_h_serif_l}</h2>
           <p>{s.wrap_sec_h_p}</p>
-          {s.wrap_sec_h_btn && (
-            <a href={s.wrap_sec_h_btn.href} className="btn btn-y push">
-              {s.wrap_sec_h_btn.texto}
-            </a>
-          )}
+          {s.wrap_sec_h_btn && <AddTodos href={s.wrap_sec_h_btn.href} texto={s.wrap_sec_h_btn.texto} />}
         </div>
         <ShopRail>
           {cards.map((c, i) => (
@@ -55,14 +52,13 @@ export default function SecaoSec3({ item }: { item: ItemCase }) {
                   <h5>{c.h5}</h5>
                   <span className="price">{c.price}</span>
                 </div>
-                <button type="button" className="sq" aria-label={`Add ${c.h5} to cart`}>
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M8 3v10M3 8h10" /></svg>
-                </button>
+                <AddBtn i={i} nome={c.h5 ?? ''} />
               </div>
             </article>
           ))}
         </ShopRail>
       </div>
     </section>
+    </CarrinhoProvider>
   )
 }
