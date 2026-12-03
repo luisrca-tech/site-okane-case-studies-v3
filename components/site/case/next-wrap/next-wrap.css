@@ -1,3 +1,4 @@
+.ph { background-color: var(--paper-2); background-size: cover; background-position: center center; border-radius: var(--r); width: 100%; }
 .next { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(520px, 90svh); overflow: hidden; color: var(--white); text-decoration: none; }
 .next h2 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1.05; letter-spacing: -0.03em; margin: 0px; text-wrap: balance; }
 .next-wrap { position: relative; height: calc(160svh); }
