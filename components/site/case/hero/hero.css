@@ -9,6 +9,7 @@
 .hero-cap { max-width: 440px; font-size: 18px; line-height: 1.35; font-weight: 300; margin: 0; }
 @media (max-width: 1040px) { .hero-txt { flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 36px; } .hero h1 { font-size: 48px; } }
 @media (max-width: 640px) { .hero h1 { font-size: 40px; } .hero-cap { font-size: 16px; } }
+.hero .hero-bg { border-radius: 0px; }
 .hero .hero-bg, .hero .hero-shade { transform: translate3d(0,var(--hy,0px),0); will-change: transform; }
 .hero .hero-txt { transform: translate3d(0,var(--ty,0px),0); will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .hero .hero-bg, .hero .hero-shade, .hero .hero-txt { transform: none; } }
