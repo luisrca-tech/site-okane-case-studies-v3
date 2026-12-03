@@ -88,10 +88,10 @@ section:has(+ .signoff) { margin-bottom: 0px !important; }
   .qa-a { display: block; }
   .qa-a-l { padding-top: 0px; position: sticky; top: var(--hh); z-index: 5; }
   .qa-a-stick { position: relative; top: auto; background: var(--white); padding: 10px 0px 14px; perspective: 700px; }
-  .qa-a-stick::after { content: ""; position: absolute; left: 0px; right: 0px; bottom: -24px; height: 24px; background: linear-gradient(rgb(255, 255, 255), rgba(255, 255, 255, 0)); pointer-events: none; }
+  .qa-a-stick::after { box-sizing: content-box; content: ""; position: absolute; left: 0px; right: 0px; bottom: -24px; height: 24px; background: linear-gradient(rgb(255, 255, 255), rgba(255, 255, 255, 0)); pointer-events: none; }
   .qa-a .deck { height: 150px; }
-  .qa-a .deck .rcard { top: 0px; min-height: 118px; padding: 14px 18px 16px; transform-origin: 50% 0px; transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s; }
-  .qa-a .deck .rcard p { font-size: 22px; line-height: 1.2; margin-top: 6px; }
+  .qa-a .deck .rcard { top: 0px; min-height: 118px; padding: 20px 32px 24px; transform-origin: 50% 0px; transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s; }
+  .qa-a .deck .rcard p { font-size: 22px; line-height: 1.2; margin-top: 8px; }
   .qa-a .deck .s-cur { transform: none; opacity: 1; z-index: 3; }
   .qa-a .deck .s-next { transform: translateY(24px) scale(0.94); opacity: 0.7; z-index: 2; }
   .qa-a .deck .s-far { transform: translateY(22px) scale(0.88); opacity: 0; z-index: 1; }
