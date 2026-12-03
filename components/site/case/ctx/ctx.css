@@ -7,7 +7,7 @@
 @media (max-width: 640px) { .ctx-in { gap: 0px; font-size: 11px; } }
 .ctx-nav { display: flex; align-items: center; flex: 1 1 0%; min-width: 0px; height: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .ctx-nav a { display: inline-flex; align-items: center; height: 100%; flex: 0 0 auto; text-decoration: none; opacity: 0.5; color: var(--ink); transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-.ctx-nav a + a::before { content: ""; flex: 0 0 auto; width: 5px; height: 5px; border-top: 1.2px solid rgb(154, 154, 154); border-right: 1.2px solid rgb(154, 154, 154); transform: rotate(45deg); margin: 0px 16px 0px 10px; }
+.ctx-nav a + a::before { box-sizing: content-box; content: ""; flex: 0 0 auto; width: 5px; height: 5px; border-top: 1.2px solid rgb(154, 154, 154); border-right: 1.2px solid rgb(154, 154, 154); transform: rotate(45deg); margin: 0px 16px 0px 10px; }
 .ctx-nav a:hover { opacity: 0.85; }
 .ctx-nav a.on { opacity: 1; text-decoration: none; }
 @media (max-width: 1040px) { .ctx-nav { mask-image: linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 28px), transparent); } }
